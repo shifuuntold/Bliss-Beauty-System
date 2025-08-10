@@ -21,8 +21,8 @@ const ShopPriceControls = ({ shop, onShopChange, priceType, onPriceTypeChange }:
             <SelectValue placeholder="Select shop" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="shop1">Shop 1</SelectItem>
-            <SelectItem value="shop2">Shop 2</SelectItem>
+            <SelectItem value="shop1">Bliss Tala</SelectItem>
+            <SelectItem value="shop2">Bliss Machakos</SelectItem>
           </SelectContent>
         </Select>
       </div>

@@ -61,7 +61,7 @@ const initialProducts: Product[] = [
   },
 ];
 
-const allCategories = Array.from(new Set(initialProducts.map(p => p.category)));
+
 
 const Index = () => {
   const [products, setProducts] = useState<Product[]>(initialProducts);
@@ -69,6 +69,8 @@ const Index = () => {
   const [priceType, setPriceType] = useState<PriceType>("retail");
   const [activeCategory, setActiveCategory] = useState<string | "all">("all");
   const [query, setQuery] = useState("");
+
+  const categories = useMemo(() => Array.from(new Set(products.map(p => p.category))), [products]);
 
   const handleAdd = (p: Product) => {
     setProducts(prev => [p, ...prev]);
@@ -126,7 +128,7 @@ const Index = () => {
               />
             </div>
 
-            <CategoryNav categories={allCategories} active={activeCategory} onChange={setActiveCategory} />
+            <CategoryNav categories={categories} active={activeCategory} onChange={setActiveCategory} />
             <Separator />
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
@@ -153,5 +155,5 @@ const Index = () => {
   );
 };
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 export default Index;

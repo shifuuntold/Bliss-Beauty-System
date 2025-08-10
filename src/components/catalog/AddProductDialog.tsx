@@ -63,19 +63,19 @@ const AddProductDialog = ({ onAdd }: AddProductDialogProps) => {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div className="grid gap-2">
-              <Label htmlFor="s1_retail">Shop 1 Retail (KES)</Label>
+              <Label htmlFor="s1_retail">Bliss Tala Retail (KES)</Label>
               <Input id="s1_retail" name="s1_retail" type="number" step="0.01" min="0" required />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="s1_wholesale">Shop 1 Wholesale (KES)</Label>
+              <Label htmlFor="s1_wholesale">Bliss Tala Wholesale (KES)</Label>
               <Input id="s1_wholesale" name="s1_wholesale" type="number" step="0.01" min="0" required />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="s2_retail">Shop 2 Retail (KES)</Label>
+              <Label htmlFor="s2_retail">Bliss Machakos Retail (KES)</Label>
               <Input id="s2_retail" name="s2_retail" type="number" step="0.01" min="0" required />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="s2_wholesale">Shop 2 Wholesale (KES)</Label>
+              <Label htmlFor="s2_wholesale">Bliss Machakos Wholesale (KES)</Label>
               <Input id="s2_wholesale" name="s2_wholesale" type="number" step="0.01" min="0" required />
             </div>
           </div>
