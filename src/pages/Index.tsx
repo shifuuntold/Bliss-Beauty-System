@@ -8,7 +8,7 @@ import AddProductDialog from "@/components/catalog/AddProductDialog";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "@/hooks/use-toast";
-
+import { useAuth } from "@/hooks/useAuth";
 import imgLotion from "@/assets/prod-lotion.jpg";
 import imgPerfume from "@/assets/prod-perfume.jpg";
 import imgWeave from "@/assets/prod-weave.jpg";
@@ -64,6 +64,7 @@ const initialProducts: Product[] = [
 
 
 const Index = () => {
+  const { user } = useAuth();
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [shop, setShop] = useState<Shop>("shop1");
   const [priceType, setPriceType] = useState<PriceType>("retail");
@@ -138,7 +139,13 @@ const Index = () => {
             </div>
 
             <div className="flex justify-center pt-4">
-              <AddProductDialog onAdd={handleAdd} />
+              {user ? (
+                <AddProductDialog onAdd={handleAdd} />
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Sign in to manage products. <a href="/auth" className="text-primary underline">Go to sign in</a>
+                </p>
+              )}
             </div>
           </div>
         </section>
