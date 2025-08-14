@@ -14,16 +14,115 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      app_settings: {
+        Row: {
+          admin_email: string
+          created_at: string
+          id: string
+          updated_at: string
+          whatsapp_number: string | null
+        }
+        Insert: {
+          admin_email: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          whatsapp_number?: string | null
+        }
+        Update: {
+          admin_email?: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          whatsapp_number?: string | null
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          image_url: string | null
+          is_deleted: boolean
+          name: string
+          price_machakos_retail: number
+          price_machakos_wholesale: number
+          price_tala_retail: number
+          price_tala_wholesale: number
+          updated_at: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          is_deleted?: boolean
+          name: string
+          price_machakos_retail?: number
+          price_machakos_wholesale?: number
+          price_tala_retail?: number
+          price_tala_wholesale?: number
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          is_deleted?: boolean
+          name?: string
+          price_machakos_retail?: number
+          price_machakos_wholesale?: number
+          price_tala_retail?: number
+          price_tala_wholesale?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      ensure_admin_role: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      get_public_settings: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          whatsapp_number: string
+        }[]
+      }
+      has_role: {
+        Args: {
+          _user_id: string
+          _role: Database["public"]["Enums"]["app_role"]
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +249,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
