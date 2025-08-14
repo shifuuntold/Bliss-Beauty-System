@@ -1,71 +1,17 @@
 import { Helmet } from "react-helmet-async";
+import { useMemo, useState } from "react";
 import Header from "@/components/site/Header";
 import Hero from "@/components/site/Hero";
 import CategoryNav from "@/components/catalog/CategoryNav";
 import ShopPriceControls, { PriceType, Shop } from "@/components/catalog/ShopPriceControls";
-import ProductCard, { Product } from "@/components/catalog/ProductCard";
-import AddProductDialog from "@/components/catalog/AddProductDialog";
+import ProductCard from "@/components/catalog/ProductCard";
+import WhatsAppButton from "@/components/catalog/WhatsAppButton";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { toast } from "@/hooks/use-toast";
-import { useAuth } from "@/hooks/useAuth";
-import imgLotion from "@/assets/prod-lotion.jpg";
-import imgPerfume from "@/assets/prod-perfume.jpg";
-import imgWeave from "@/assets/prod-weave.jpg";
-import imgBraids from "@/assets/prod-braids.jpg";
-import imgLipstick from "@/assets/prod-lipstick.jpg";
-import imgShampoo from "@/assets/prod-shampoo.jpg";
-
-const initialProducts: Product[] = [
-  {
-    id: "lotion",
-    name: "Bliss Hydrating Lotion 400ml",
-    category: "lotions",
-    image: imgLotion,
-    prices: { shop1: { retail: 650, wholesale: 580 }, shop2: { retail: 670, wholesale: 600 } },
-  },
-  {
-    id: "perfume",
-    name: "Bliss Eau de Parfum 100ml",
-    category: "perfumes",
-    image: imgPerfume,
-    prices: { shop1: { retail: 4200, wholesale: 3800 }, shop2: { retail: 4350, wholesale: 3950 } },
-  },
-  {
-    id: "weave",
-    name: "Bliss Premium Weave 18\" Natural Black",
-    category: "weaves",
-    image: imgWeave,
-    prices: { shop1: { retail: 2200, wholesale: 2000 }, shop2: { retail: 2300, wholesale: 2100 } },
-  },
-  {
-    id: "braids",
-    name: "Bliss X-Press Braids 24\" Rich Brown",
-    category: "braids",
-    image: imgBraids,
-    prices: { shop1: { retail: 350, wholesale: 300 }, shop2: { retail: 370, wholesale: 320 } },
-  },
-  {
-    id: "lipstick",
-    name: "Bliss Velvet Matte Lipstick Trio",
-    category: "makeup",
-    image: imgLipstick,
-    prices: { shop1: { retail: 1600, wholesale: 1450 }, shop2: { retail: 1650, wholesale: 1500 } },
-  },
-  {
-    id: "shampoo",
-    name: "Bliss Nourish Shampoo 500ml",
-    category: "haircare",
-    image: imgShampoo,
-    prices: { shop1: { retail: 780, wholesale: 700 }, shop2: { retail: 820, wholesale: 730 } },
-  },
-];
-
-
+import { useProducts } from "@/hooks/useProducts";
 
 const Index = () => {
-  const { user } = useAuth();
-  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const { products, loading } = useProducts();
   const [shop, setShop] = useState<Shop>("shop1");
   const [priceType, setPriceType] = useState<PriceType>("retail");
   const [activeCategory, setActiveCategory] = useState<string | "all">("all");
@@ -73,21 +19,19 @@ const Index = () => {
 
   const categories = useMemo(() => Array.from(new Set(products.map(p => p.category))), [products]);
 
-  const handleAdd = (p: Product) => {
-    setProducts(prev => [p, ...prev]);
-    toast({ title: "Product added", description: `${p.name} was added successfully.` });
-  };
-
-  const handleRemove = (id: string) => {
-    setProducts(prev => prev.filter(p => p.id !== id));
-    toast({ title: "Product removed", description: `The product was removed.` });
-  };
-
   const filtered = products.filter(p => {
     const matchCat = activeCategory === "all" || p.category === activeCategory;
     const matchQuery = !query || p.name.toLowerCase().includes(query.toLowerCase());
     return matchCat && matchQuery;
   });
+
+  // Convert database product to display format
+  const getPrice = (product: any, shop: Shop, priceType: PriceType) => {
+    const shopKey = shop === "shop1" ? "tala" : "machakos";
+    return product[`price_${shopKey}_${priceType}`];
+  };
+
+  const kes = new Intl.NumberFormat("en-KE", { style: "currency", currency: "KES" });
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -132,29 +76,55 @@ const Index = () => {
             <CategoryNav categories={categories} active={activeCategory} onChange={setActiveCategory} />
             <Separator />
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-              {filtered.map((p) => (
-                <ProductCard key={p.id} product={p} shop={shop} priceType={priceType} onRemove={handleRemove} />
-              ))}
-            </div>
+            {loading ? (
+              <div className="text-center py-10">Loading products...</div>
+            ) : (
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                {filtered.map((product) => (
+                  <div key={product.id} className="space-y-2">
+                    <div className="group h-full overflow-hidden transition-transform will-change-transform hover:-translate-y-0.5 rounded-lg border bg-card">
+                      <div className="relative aspect-square overflow-hidden">
+                        <img
+                          src={product.image_url || "/placeholder.svg"}
+                          alt={`${product.name} product image`}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="p-4">
+                        <h3 className="text-base font-semibold truncate">{product.name}</h3>
+                        <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
+                        <p className="mt-2 text-lg font-semibold">{kes.format(getPrice(product, shop, priceType))}</p>
+                      </div>
+                    </div>
+                    <WhatsAppButton productName={product.name} className="w-full" />
+                  </div>
+                ))}
+              </div>
+            )}
 
-            <div className="flex justify-center pt-4">
-              {user ? (
-                <AddProductDialog onAdd={handleAdd} />
-              ) : (
-                <p className="text-sm text-muted-foreground">
-                  Sign in to manage products. <a href="/auth" className="text-primary underline">Go to sign in</a>
-                </p>
-              )}
+            <div className="flex justify-center pt-6">
+              <WhatsAppButton className="px-8" />
             </div>
           </div>
         </section>
 
         <footer id="contact" className="border-t py-10">
-          <div className="container mx-auto grid gap-2 text-sm">
-            <p className="font-medium">Bliss Beauty & Cosmetics</p>
-            <p className="text-muted-foreground">Kenya • Retail & Wholesale • Two shops</p>
-            <p className="text-muted-foreground">© {new Date().getFullYear()} Bliss Beauty & Cosmetics</p>
+          <div className="container mx-auto grid gap-4 text-sm md:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <p className="font-medium">Bliss Beauty & Cosmetics</p>
+              <p className="text-muted-foreground">Kenya • Retail & Wholesale • Two shops</p>
+              <p className="text-muted-foreground">© {new Date().getFullYear()} Bliss Beauty & Cosmetics</p>
+            </div>
+            <div>
+              <p className="font-medium mb-2">Contact Information</p>
+              <p className="text-muted-foreground">Located in Tala and Machakos</p>
+              <p className="text-muted-foreground">Quality beauty products at wholesale and retail prices</p>
+            </div>
+            <div>
+              <p className="font-medium mb-2">Quick Order</p>
+              <WhatsAppButton />
+            </div>
           </div>
         </footer>
       </main>
@@ -162,5 +132,4 @@ const Index = () => {
   );
 };
 
-import { useMemo, useState } from "react";
 export default Index;

@@ -1,0 +1,368 @@
+import { Helmet } from "react-helmet-async";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { useAdmin } from "@/hooks/useAdmin";
+import { useProducts } from "@/hooks/useProducts";
+import Header from "@/components/site/Header";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
+import { Trash2, Edit, Plus, Undo } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+
+const Admin = () => {
+  const { user } = useAuth();
+  const { isAdmin, isLoading: adminLoading } = useAdmin();
+  const { 
+    products, 
+    deletedProducts, 
+    loading, 
+    addProduct, 
+    updateProduct, 
+    deleteProduct, 
+    restoreProduct, 
+    permanentlyDeleteProduct,
+    fetchDeletedProducts 
+  } = useProducts();
+  const navigate = useNavigate();
+  
+  const [addDialogOpen, setAddDialogOpen] = useState(false);
+  const [editingProduct, setEditingProduct] = useState<any>(null);
+  const [adminEmail, setAdminEmail] = useState("");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
+
+  useEffect(() => {
+    if (!adminLoading && !isAdmin) {
+      navigate("/", { replace: true });
+    }
+  }, [isAdmin, adminLoading, navigate]);
+
+  useEffect(() => {
+    if (isAdmin) {
+      fetchDeletedProducts();
+      loadSettings();
+    }
+  }, [isAdmin]);
+
+  const loadSettings = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('app_settings')
+        .select('admin_email, whatsapp_number')
+        .single();
+
+      if (error) throw error;
+      if (data) {
+        setAdminEmail(data.admin_email || "");
+        setWhatsappNumber(data.whatsapp_number || "");
+      }
+    } catch (error) {
+      console.error('Error loading settings:', error);
+    }
+  };
+
+  const updateSettings = async () => {
+    try {
+      const { error } = await supabase
+        .from('app_settings')
+        .update({ admin_email: adminEmail, whatsapp_number: whatsappNumber })
+        .eq('id', (await supabase.from('app_settings').select('id').single()).data?.id);
+
+      if (error) throw error;
+      toast({ title: "Settings updated", description: "Admin settings have been saved" });
+    } catch (error) {
+      console.error('Error updating settings:', error);
+      toast({ title: "Error", description: "Failed to update settings", variant: "destructive" });
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>, isEdit = false) => {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+
+    const productData = {
+      name: String(form.get("name") || ""),
+      category: String(form.get("category") || ""),
+      image_url: String(form.get("image_url") || ""),
+      price_tala_retail: Number(form.get("price_tala_retail") || 0),
+      price_tala_wholesale: Number(form.get("price_tala_wholesale") || 0),
+      price_machakos_retail: Number(form.get("price_machakos_retail") || 0),
+      price_machakos_wholesale: Number(form.get("price_machakos_wholesale") || 0),
+    };
+
+    try {
+      if (isEdit && editingProduct) {
+        await updateProduct(editingProduct.id, productData);
+        setEditingProduct(null);
+      } else {
+        await addProduct(productData);
+        setAddDialogOpen(false);
+      }
+    } catch (error) {
+      // Error handling is done in the hook
+    }
+  };
+
+  if (adminLoading || loading) {
+    return <div className="container mx-auto py-10">Loading...</div>;
+  }
+
+  if (!isAdmin) {
+    return null;
+  }
+
+  const kes = new Intl.NumberFormat("en-KE", { style: "currency", currency: "KES" });
+
+  return (
+    <>
+      <Helmet>
+        <title>Admin Dashboard | Bliss Beauty & Cosmetics</title>
+        <meta name="description" content="Admin dashboard for managing products and settings" />
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
+
+      <Header />
+      <main className="container mx-auto py-6 space-y-6">
+        <div className="flex items-center justify-between">
+          <h1 className="text-2xl font-bold">Admin Dashboard</h1>
+          <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
+            <DialogTrigger asChild>
+              <Button><Plus className="w-4 h-4 mr-2" />Add Product</Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-2xl">
+              <DialogHeader>
+                <DialogTitle>Add New Product</DialogTitle>
+              </DialogHeader>
+              <form onSubmit={(e) => handleSubmit(e, false)} className="grid gap-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="name">Product Name</Label>
+                    <Input id="name" name="name" required />
+                  </div>
+                  <div>
+                    <Label htmlFor="category">Category</Label>
+                    <Input id="category" name="category" required />
+                  </div>
+                </div>
+                <div>
+                  <Label htmlFor="image_url">Image URL</Label>
+                  <Input id="image_url" name="image_url" type="url" />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="price_tala_retail">Tala Retail (KES)</Label>
+                    <Input id="price_tala_retail" name="price_tala_retail" type="number" step="0.01" min="0" required />
+                  </div>
+                  <div>
+                    <Label htmlFor="price_tala_wholesale">Tala Wholesale (KES)</Label>
+                    <Input id="price_tala_wholesale" name="price_tala_wholesale" type="number" step="0.01" min="0" required />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="price_machakos_retail">Machakos Retail (KES)</Label>
+                    <Input id="price_machakos_retail" name="price_machakos_retail" type="number" step="0.01" min="0" required />
+                  </div>
+                  <div>
+                    <Label htmlFor="price_machakos_wholesale">Machakos Wholesale (KES)</Label>
+                    <Input id="price_machakos_wholesale" name="price_machakos_wholesale" type="number" step="0.01" min="0" required />
+                  </div>
+                </div>
+                <Button type="submit">Add Product</Button>
+              </form>
+            </DialogContent>
+          </Dialog>
+        </div>
+
+        <Tabs defaultValue="products" className="space-y-4">
+          <TabsList>
+            <TabsTrigger value="products">Products ({products.length})</TabsTrigger>
+            <TabsTrigger value="trash">Trash ({deletedProducts.length})</TabsTrigger>
+            <TabsTrigger value="settings">Settings</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="products" className="space-y-4">
+            <div className="grid gap-4">
+              {products.map((product) => (
+                <Card key={product.id}>
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        {product.image_url && (
+                          <img 
+                            src={product.image_url} 
+                            alt={product.name}
+                            className="w-16 h-16 object-cover rounded"
+                          />
+                        )}
+                        <div>
+                          <h3 className="font-semibold">{product.name}</h3>
+                          <Badge variant="secondary">{product.category}</Badge>
+                          <div className="text-sm text-muted-foreground mt-1">
+                            Tala: {kes.format(product.price_tala_retail)} / {kes.format(product.price_tala_wholesale)} | 
+                            Machakos: {kes.format(product.price_machakos_retail)} / {kes.format(product.price_machakos_wholesale)}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => setEditingProduct(product)}
+                        >
+                          <Edit className="w-4 h-4" />
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => deleteProduct(product.id)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="trash" className="space-y-4">
+            <div className="grid gap-4">
+              {deletedProducts.map((product) => (
+                <Card key={product.id} className="opacity-75">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        {product.image_url && (
+                          <img 
+                            src={product.image_url} 
+                            alt={product.name}
+                            className="w-16 h-16 object-cover rounded grayscale"
+                          />
+                        )}
+                        <div>
+                          <h3 className="font-semibold line-through">{product.name}</h3>
+                          <Badge variant="outline">{product.category}</Badge>
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => restoreProduct(product.id)}
+                        >
+                          <Undo className="w-4 h-4 mr-1" />Restore
+                        </Button>
+                        <Button 
+                          variant="destructive" 
+                          size="sm"
+                          onClick={() => permanentlyDeleteProduct(product.id)}
+                        >
+                          Delete Forever
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="settings" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>App Settings</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="admin-email">Admin Email</Label>
+                  <Input 
+                    id="admin-email"
+                    type="email"
+                    value={adminEmail}
+                    onChange={(e) => setAdminEmail(e.target.value)}
+                    placeholder="admin@example.com"
+                  />
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Users with this email will have admin access
+                  </p>
+                </div>
+                <div>
+                  <Label htmlFor="whatsapp">WhatsApp Number</Label>
+                  <Input 
+                    id="whatsapp"
+                    type="tel"
+                    value={whatsappNumber}
+                    onChange={(e) => setWhatsappNumber(e.target.value)}
+                    placeholder="+254700000000"
+                  />
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Include country code (e.g., +254700000000)
+                  </p>
+                </div>
+                <Button onClick={updateSettings}>Save Settings</Button>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+
+        {/* Edit Product Dialog */}
+        {editingProduct && (
+          <Dialog open={!!editingProduct} onOpenChange={() => setEditingProduct(null)}>
+            <DialogContent className="max-w-2xl">
+              <DialogHeader>
+                <DialogTitle>Edit Product</DialogTitle>
+              </DialogHeader>
+              <form onSubmit={(e) => handleSubmit(e, true)} className="grid gap-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="edit-name">Product Name</Label>
+                    <Input id="edit-name" name="name" defaultValue={editingProduct.name} required />
+                  </div>
+                  <div>
+                    <Label htmlFor="edit-category">Category</Label>
+                    <Input id="edit-category" name="category" defaultValue={editingProduct.category} required />
+                  </div>
+                </div>
+                <div>
+                  <Label htmlFor="edit-image_url">Image URL</Label>
+                  <Input id="edit-image_url" name="image_url" type="url" defaultValue={editingProduct.image_url || ""} />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="edit-price_tala_retail">Tala Retail (KES)</Label>
+                    <Input id="edit-price_tala_retail" name="price_tala_retail" type="number" step="0.01" min="0" defaultValue={editingProduct.price_tala_retail} required />
+                  </div>
+                  <div>
+                    <Label htmlFor="edit-price_tala_wholesale">Tala Wholesale (KES)</Label>
+                    <Input id="edit-price_tala_wholesale" name="price_tala_wholesale" type="number" step="0.01" min="0" defaultValue={editingProduct.price_tala_wholesale} required />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="edit-price_machakos_retail">Machakos Retail (KES)</Label>
+                    <Input id="edit-price_machakos_retail" name="price_machakos_retail" type="number" step="0.01" min="0" defaultValue={editingProduct.price_machakos_retail} required />
+                  </div>
+                  <div>
+                    <Label htmlFor="edit-price_machakos_wholesale">Machakos Wholesale (KES)</Label>
+                    <Input id="edit-price_machakos_wholesale" name="price_machakos_wholesale" type="number" step="0.01" min="0" defaultValue={editingProduct.price_machakos_wholesale} required />
+                  </div>
+                </div>
+                <Button type="submit">Update Product</Button>
+              </form>
+            </DialogContent>
+          </Dialog>
+        )}
+      </main>
+    </>
+  );
+};
+
+export default Admin;

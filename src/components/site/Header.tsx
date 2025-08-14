@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { useAdmin } from "@/hooks/useAdmin";
 const Header = () => {
   const { user, signOut } = useAuth();
+  const { isAdmin } = useAdmin();
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between">
@@ -25,6 +27,11 @@ const Header = () => {
           ) : (
             <>
               <span className="hidden sm:inline text-sm text-muted-foreground">{user.email}</span>
+              {isAdmin && (
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/admin">Admin</Link>
+                </Button>
+              )}
               <Button variant="ghost" onClick={signOut}>Sign Out</Button>
             </>
           )}

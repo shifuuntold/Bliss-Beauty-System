@@ -1,0 +1,60 @@
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { MessageCircle } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+
+interface WhatsAppButtonProps {
+  productName?: string;
+  className?: string;
+}
+
+const WhatsAppButton = ({ productName, className }: WhatsAppButtonProps) => {
+  const [whatsappNumber, setWhatsappNumber] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchWhatsAppNumber = async () => {
+      try {
+        const { data, error } = await supabase.rpc('get_public_settings');
+        if (error) throw error;
+        if (data?.[0]?.whatsapp_number) {
+          setWhatsappNumber(data[0].whatsapp_number);
+        }
+      } catch (error) {
+        console.error('Error fetching WhatsApp number:', error);
+      }
+    };
+
+    fetchWhatsAppNumber();
+  }, []);
+
+  const handleWhatsAppClick = () => {
+    if (!whatsappNumber) return;
+    
+    const message = productName 
+      ? `Hi! I'm interested in ordering ${productName} from Bliss Beauty & Cosmetics. Could you please help me with pricing and availability?`
+      : "Hi! I'm interested in your products at Bliss Beauty & Cosmetics. Could you please help me with your catalogue?";
+    
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^\d]/g, '')}?text=${encodedMessage}`;
+    
+    window.open(whatsappUrl, '_blank');
+  };
+
+  if (!whatsappNumber) {
+    return null;
+  }
+
+  return (
+    <Button 
+      variant="outline" 
+      size="sm" 
+      onClick={handleWhatsAppClick}
+      className={className}
+    >
+      <MessageCircle className="w-4 h-4 mr-2" />
+      Order via WhatsApp
+    </Button>
+  );
+};
+
+export default WhatsAppButton;
