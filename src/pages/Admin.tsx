@@ -35,7 +35,8 @@ const Admin = () => {
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any>(null);
   const [adminEmail, setAdminEmail] = useState("");
-  const [whatsappNumber, setWhatsappNumber] = useState("");
+  const [whatsappMachakos, setWhatsappMachakos] = useState("");
+  const [whatsappTala, setWhatsappTala] = useState("");
 
   useEffect(() => {
     if (!adminLoading && !isAdmin) {
@@ -54,13 +55,14 @@ const Admin = () => {
     try {
       const { data, error } = await supabase
         .from('app_settings')
-        .select('admin_email, whatsapp_number')
+        .select('admin_email, whatsapp_machakos, whatsapp_tala')
         .single();
 
       if (error) throw error;
       if (data) {
         setAdminEmail(data.admin_email || "");
-        setWhatsappNumber(data.whatsapp_number || "");
+        setWhatsappMachakos(data.whatsapp_machakos || "");
+        setWhatsappTala(data.whatsapp_tala || "");
       }
     } catch (error) {
       console.error('Error loading settings:', error);
@@ -71,7 +73,11 @@ const Admin = () => {
     try {
       const { error } = await supabase
         .from('app_settings')
-        .update({ admin_email: adminEmail, whatsapp_number: whatsappNumber })
+        .update({ 
+          admin_email: adminEmail, 
+          whatsapp_machakos: whatsappMachakos,
+          whatsapp_tala: whatsappTala
+        })
         .eq('id', (await supabase.from('app_settings').select('id').single()).data?.id);
 
       if (error) throw error;
@@ -295,12 +301,25 @@ const Admin = () => {
                   </p>
                 </div>
                 <div>
-                  <Label htmlFor="whatsapp">WhatsApp Number</Label>
+                  <Label htmlFor="whatsapp-machakos">WhatsApp Number - Machakos</Label>
                   <Input 
-                    id="whatsapp"
+                    id="whatsapp-machakos"
                     type="tel"
-                    value={whatsappNumber}
-                    onChange={(e) => setWhatsappNumber(e.target.value)}
+                    value={whatsappMachakos}
+                    onChange={(e) => setWhatsappMachakos(e.target.value)}
+                    placeholder="+254700000000"
+                  />
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Include country code (e.g., +254700000000)
+                  </p>
+                </div>
+                <div>
+                  <Label htmlFor="whatsapp-tala">WhatsApp Number - Tala</Label>
+                  <Input 
+                    id="whatsapp-tala"
+                    type="tel"
+                    value={whatsappTala}
+                    onChange={(e) => setWhatsappTala(e.target.value)}
                     placeholder="+254700000000"
                   />
                   <p className="text-sm text-muted-foreground mt-1">

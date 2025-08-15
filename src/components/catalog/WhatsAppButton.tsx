@@ -16,8 +16,8 @@ const WhatsAppButton = ({ productName, className }: WhatsAppButtonProps) => {
       try {
         const { data, error } = await supabase.rpc('get_public_settings');
         if (error) throw error;
-        if (data?.[0]?.whatsapp_number) {
-          setWhatsappNumber(data[0].whatsapp_number);
+        if (data?.[0]?.whatsapp_machakos) {
+          setWhatsappNumber(data[0].whatsapp_machakos);
         }
       } catch (error) {
         console.error('Error fetching WhatsApp number:', error);

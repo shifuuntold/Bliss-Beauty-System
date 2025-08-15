@@ -113,7 +113,9 @@ export type Database = {
       get_public_settings: {
         Args: Record<PropertyKey, never>
         Returns: {
-          whatsapp_number: string
+          admin_email: string
+          whatsapp_machakos: string
+          whatsapp_tala: string
         }[]
       }
       has_role: {
