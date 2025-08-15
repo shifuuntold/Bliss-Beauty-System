@@ -12,13 +12,13 @@ const Header = () => {
           Bliss Beauty & Cosmetics
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm">
-          <a href="#catalogue" className="hover:text-primary transition-colors">Catalogue</a>
-          <a href="#categories" className="hover:text-primary transition-colors">Categories</a>
-          <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
+          <Link to="/#catalogue" className="hover:text-primary transition-colors">Catalogue</Link>
+          <Link to="/#categories" className="hover:text-primary transition-colors">Categories</Link>
+          <Link to="/#contact" className="hover:text-primary transition-colors">Contact</Link>
         </nav>
         <div className="flex items-center gap-2">
           <Button asChild variant="outline">
-            <a href="#catalogue">Browse</a>
+            <Link to="/#catalogue">Browse</Link>
           </Button>
           {!user ? (
             <Button asChild>

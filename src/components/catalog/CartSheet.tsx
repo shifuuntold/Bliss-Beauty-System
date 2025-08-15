@@ -3,7 +3,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { ShoppingCart, Minus, Plus, Trash2, MessageCircle } from "lucide-react";
+import { ShoppingCart, Minus, Plus, Trash2, MessageCircle, Phone } from "lucide-react";
+import CallButton from "./CallButton";
 import { useCart } from "@/hooks/useCart";
 import { supabase } from "@/integrations/supabase/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -180,14 +181,22 @@ Please confirm availability and delivery details. Thank you!`;
                 </Select>
               </div>
 
-              <Button
-                onClick={handleWhatsAppOrder}
-                className="w-full"
-                disabled={!whatsappNumbers[selectedLocation]}
-              >
-                <MessageCircle className="w-4 h-4 mr-2" />
-                Place Order via WhatsApp
-              </Button>
+              <div className="space-y-2">
+                <Button
+                  onClick={handleWhatsAppOrder}
+                  className="w-full"
+                  disabled={!whatsappNumbers[selectedLocation]}
+                >
+                  <MessageCircle className="w-4 h-4 mr-2" />
+                  Place Order via WhatsApp
+                </Button>
+                
+                <CallButton 
+                  location={selectedLocation}
+                  className="w-full"
+                  variant="secondary"
+                />
+              </div>
             </div>
           )}
         </div>
