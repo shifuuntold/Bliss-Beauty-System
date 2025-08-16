@@ -192,11 +192,6 @@ Please confirm availability and delivery details. Thank you!`;
                   Place Order via WhatsApp
                 </Button>
                 
-                <CallButton 
-                  location={selectedLocation}
-                  className="w-full"
-                  variant="secondary"
-                />
               </div>
             </div>
           )}
