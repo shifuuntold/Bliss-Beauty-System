@@ -11,7 +11,7 @@ interface CallButtonProps {
 }
 
 const CallButton = ({ 
-  location = "machakos", 
+  location = "tala", 
   className, 
   size = "sm",
   variant = "outline" 
@@ -63,7 +63,7 @@ const CallButton = ({
       className={className}
     >
       <Phone className="w-4 h-4 mr-2" />
-      Call {location === "machakos" ? "Machakos" : "Tala"}
+      Call us
     </Button>
   );
 };

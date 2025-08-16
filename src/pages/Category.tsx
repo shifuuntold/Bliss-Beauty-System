@@ -84,14 +84,16 @@ const Category = () => {
                 {categoryProducts.map((product) => (
                   <div key={product.id} className="space-y-2">
                     <div className="group h-full overflow-hidden transition-transform will-change-transform hover:-translate-y-0.5 rounded-lg border bg-card">
-                      <div className="relative aspect-square overflow-hidden">
-                        <img
-                          src={product.image_url || "/placeholder.svg"}
-                          alt={`${product.name} product image`}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                          loading="lazy"
-                        />
-                      </div>
+                       {product.category.toLowerCase() !== 'braids' && (
+                         <div className="relative aspect-square overflow-hidden">
+                           <img
+                             src={product.image_url || "/placeholder.svg"}
+                             alt={`${product.name} product image`}
+                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                             loading="lazy"
+                           />
+                         </div>
+                       )}
                       <div className="p-4 space-y-3">
                         <div>
                           <h3 className="text-base font-semibold truncate">{product.name}</h3>
