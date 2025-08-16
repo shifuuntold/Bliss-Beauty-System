@@ -11,20 +11,21 @@ const CategoryNav = ({ categories, active, onChange }: CategoryNavProps) => {
   return (
     <nav id="categories" aria-label="Product categories" className="w-full">
       <div className="container mx-auto">
-        <div className="flex gap-2 overflow-x-auto pb-2">
+        <div className="flex flex-col gap-3 max-w-md mx-auto">
           <Button
             variant={active === "all" ? "default" : "secondary"}
-            size="sm"
+            size="lg"
             onClick={() => onChange("all")}
+            className="w-full justify-start"
           >
-            All
+            All Categories
           </Button>
           {categories.map((c) => (
-            <Link key={c} to={`/category/${c.toLowerCase()}`}>
+            <Link key={c} to={`/category/${c.toLowerCase()}`} className="w-full">
               <Button
                 variant="secondary"
-                size="sm"
-                className="capitalize"
+                size="lg"
+                className="capitalize w-full justify-start"
               >
                 {c}
               </Button>

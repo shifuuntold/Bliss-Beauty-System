@@ -8,8 +8,9 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between">
-        <Link to="/" className="font-semibold text-lg tracking-tight">
-          Bliss Beauty & Cosmetics
+        <Link to="/" className="flex items-center gap-2 font-semibold text-lg tracking-tight">
+          <img src="/lovable-uploads/04db6da8-a3b6-4410-b4d2-b1ae2f3993f9.png" alt="Bliss Beauty & Cosmetics" className="h-10 w-10" />
+          <span>Bliss Beauty & Cosmetics</span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm">
           <Link to="/#catalogue" className="hover:text-primary transition-colors">Catalogue</Link>
