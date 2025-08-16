@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 export interface CategoryNavProps {
   categories: string[];
@@ -19,15 +20,15 @@ const CategoryNav = ({ categories, active, onChange }: CategoryNavProps) => {
             All
           </Button>
           {categories.map((c) => (
-            <Button
-              key={c}
-              variant={active === c ? "default" : "secondary"}
-              size="sm"
-              onClick={() => onChange(c)}
-              className="capitalize"
-            >
-              {c}
-            </Button>
+            <Link key={c} to={`/category/${c.toLowerCase()}`}>
+              <Button
+                variant="secondary"
+                size="sm"
+                className="capitalize"
+              >
+                {c}
+              </Button>
+            </Link>
           ))}
         </div>
       </div>

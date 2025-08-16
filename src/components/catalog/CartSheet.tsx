@@ -45,7 +45,8 @@ const CartSheet = ({ shop, priceType }: { shop: Shop; priceType: PriceType }) =>
     return product[`price_${shopKey}_${priceType}`];
   };
 
-  const kes = new Intl.NumberFormat("en-KE", { style: "currency", currency: "KES" });
+  const ksh = new Intl.NumberFormat("en-KE", { style: "currency", currency: "KES" }).format;
+  const formatKsh = (amount: number) => ksh(amount).replace("KES", "Ksh");
 
   const totalPrice = items.reduce((sum, item) => {
     const price = getPrice(item.product, shop, priceType);
@@ -58,7 +59,7 @@ const CartSheet = ({ shop, priceType }: { shop: Shop; priceType: PriceType }) =>
 
     const orderSummary = items.map(item => {
       const price = getPrice(item.product, shop, priceType);
-      return `• ${item.quantity}x ${item.product.name} - ${kes.format(price * item.quantity)}`;
+      return `• ${item.quantity}x ${item.product.name} - ${formatKsh(price * item.quantity)}`;
     }).join('\n');
 
     const shopName = shop === "shop1" ? "Tala" : "Machakos";
@@ -68,12 +69,12 @@ const CartSheet = ({ shop, priceType }: { shop: Shop; priceType: PriceType }) =>
     const message = `Hi! I'd like to place an order from Bliss Beauty & Cosmetics:
 
 📍 Shop: ${shopName} (${priceTypeText} prices)
-🚚 Delivery to: ${deliveryLocation}
+🚚 Delivery from our shop to: ${deliveryLocation}
 
 ORDER DETAILS:
 ${orderSummary}
 
-💰 Total: ${kes.format(totalPrice)}
+Total: ${formatKsh(totalPrice)}
 
 Please confirm availability and delivery details. Thank you!`;
 
@@ -121,7 +122,7 @@ Please confirm availability and delivery details. Thank you!`;
                         <div>
                           <h4 className="font-medium text-sm">{item.product.name}</h4>
                           <p className="text-xs text-muted-foreground">{item.product.category}</p>
-                          <p className="text-sm font-semibold">{kes.format(price)}</p>
+                          <p className="text-sm font-semibold">{formatKsh(price)}</p>
                         </div>
                         <div className="flex items-center gap-2">
                           <Button
@@ -165,7 +166,7 @@ Please confirm availability and delivery details. Thank you!`;
             <div className="border-t pt-4 space-y-4">
               <div className="flex justify-between text-lg font-semibold">
                 <span>Total:</span>
-                <span>{kes.format(totalPrice)}</span>
+                <span>{formatKsh(totalPrice)}</span>
               </div>
               
               <div className="space-y-2">

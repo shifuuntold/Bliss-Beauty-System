@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import Header from "@/components/site/Header";
 import Hero from "@/components/site/Hero";
 import CategoryNav from "@/components/catalog/CategoryNav";
+import { Link } from "react-router-dom";
 import ShopPriceControls, { PriceType, Shop } from "@/components/catalog/ShopPriceControls";
 import ProductQuantitySelector from "@/components/catalog/ProductQuantitySelector";
 import CartSheet from "@/components/catalog/CartSheet";
@@ -32,7 +33,8 @@ const Index = () => {
     return product[`price_${shopKey}_${priceType}`];
   };
 
-  const kes = new Intl.NumberFormat("en-KE", { style: "currency", currency: "KES" });
+  const ksh = new Intl.NumberFormat("en-KE", { style: "currency", currency: "KES" }).format;
+  const formatKsh = (amount: number) => ksh(amount).replace("KES", "Ksh");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -99,7 +101,7 @@ const Index = () => {
                         <div>
                           <h3 className="text-base font-semibold truncate">{product.name}</h3>
                           <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
-                          <p className="mt-2 text-lg font-semibold">{kes.format(getPrice(product, shop, priceType))}</p>
+                          <p className="mt-2 text-lg font-semibold">{formatKsh(getPrice(product, shop, priceType))}</p>
                         </div>
                         <ProductQuantitySelector product={product} />
                       </div>
@@ -114,7 +116,7 @@ const Index = () => {
                 <h3 className="text-lg font-semibold mb-2">🚚 Free Delivery Available!</h3>
                 <p className="text-muted-foreground mb-4">
                   We deliver to your location! Select products, add them to cart, and place your order via WhatsApp.
-                  We service both Machakos and Tala areas.
+                  Delivery from our shops to Machakos and Tala areas.
                 </p>
                 <WhatsAppButton className="px-8" />
               </div>
@@ -133,10 +135,6 @@ const Index = () => {
               <p className="font-medium mb-2">Contact Information</p>
               <p className="text-muted-foreground">Located in Tala and Machakos</p>
               <p className="text-muted-foreground">Quality beauty products at wholesale and retail prices</p>
-            </div>
-            <div>
-              <p className="font-medium mb-2">Quick Order</p>
-              <WhatsAppButton />
             </div>
           </div>
         </footer>

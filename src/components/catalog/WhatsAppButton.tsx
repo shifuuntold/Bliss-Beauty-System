@@ -32,7 +32,7 @@ const WhatsAppButton = ({ productName, className }: WhatsAppButtonProps) => {
     
     const message = productName 
       ? `Hi! I'm interested in ordering ${productName} from Bliss Beauty & Cosmetics. Could you please help me with pricing and availability?`
-      : "Hi! I'm interested in your products at Bliss Beauty & Cosmetics. Could you please help me with your catalogue?";
+      : "Hi! I'm interested in your products at Bliss Beauty & Cosmetics. Could you please help me with more information?";
     
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^\d]/g, '')}?text=${encodedMessage}`;
