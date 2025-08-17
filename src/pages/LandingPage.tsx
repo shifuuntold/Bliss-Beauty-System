@@ -1,7 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import blissLogo from "@/assets/bliss-logo.png";
 
 const LandingPage = () => {
   return (
@@ -63,7 +62,7 @@ const LandingPage = () => {
                     </div>
                     
                     <img 
-                      src={blissLogo} 
+                      src="/lovable-uploads/04db6da8-a3b6-4410-b4d2-b1ae2f3993f9.png" 
                       alt="Bliss Cosmetics Logo" 
                       className="w-32 h-auto mx-auto mb-2"
                     />
