@@ -11,86 +11,116 @@ const LandingPage = () => {
         <link rel="canonical" href="/" />
       </Helmet>
 
-      <main className="min-h-screen flex items-center justify-center p-4">
-        <div className="w-full max-w-6xl mx-auto">
+      <main className="min-h-screen flex items-center justify-center p-4 md:p-8">
+        <div className="w-full max-w-7xl mx-auto">
           <div 
-            className="relative overflow-hidden rounded-3xl p-8 md:p-16"
+            className="relative overflow-hidden rounded-3xl min-h-[70vh] flex items-center"
             style={{
-              background: "linear-gradient(135deg, #ff6b9d 0%, #c44569 30%, #f8b500 100%)"
+              background: "linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #dc143c 100%)"
             }}
           >
-            {/* Brand name in top left */}
-            <div className="absolute top-6 left-6 md:top-8 md:left-8">
-              <h2 className="text-lg md:text-xl font-semibold text-black/70">
-                Sprig & Sky
-              </h2>
+            {/* Sprig & Sky brand text */}
+            <div className="absolute top-8 left-8">
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 rounded-full border-2 border-black/30 flex items-center justify-center">
+                  <div className="w-3 h-3 rounded-full bg-black/30"></div>
+                </div>
+                <h2 className="text-xl font-medium text-black/70">
+                  Sprig & Sky
+                </h2>
+              </div>
             </div>
 
-            <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
+            <div className="flex items-center w-full px-8 md:px-16 py-16 gap-8 md:gap-16">
               {/* Logo Section */}
               <div className="flex-shrink-0">
-                <div className="w-80 h-80 md:w-96 md:h-96 bg-black rounded-3xl flex items-center justify-center p-8">
+                <div 
+                  className="w-80 h-80 md:w-96 md:h-96 rounded-3xl flex flex-col items-center justify-center p-8 relative"
+                  style={{ backgroundColor: "#1a1a1a" }}
+                >
+                  {/* Woman silhouette with flowing hair */}
+                  <div className="mb-8">
+                    <svg
+                      width="180"
+                      height="120"
+                      viewBox="0 0 180 120"
+                      className="mx-auto"
+                    >
+                      <defs>
+                        <linearGradient id="hairGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" style={{ stopColor: "#ff69b4" }} />
+                          <stop offset="50%" style={{ stopColor: "#ff1493" }} />
+                          <stop offset="100%" style={{ stopColor: "#dc143c" }} />
+                        </linearGradient>
+                      </defs>
+                      
+                      {/* Main hair mass */}
+                      <path
+                        d="M90 25 C75 20, 60 25, 50 40 C45 50, 45 65, 50 80 C55 95, 70 105, 90 110 C110 105, 125 95, 130 80 C135 65, 135 50, 130 40 C120 25, 105 20, 90 25 Z"
+                        fill="url(#hairGradient)"
+                        opacity="0.9"
+                      />
+                      
+                      {/* Hair strands */}
+                      <path
+                        d="M45 70 C35 85, 25 95, 20 105 C15 110, 20 115, 30 110 C40 105, 50 90, 55 75"
+                        fill="url(#hairGradient)"
+                        opacity="0.8"
+                      />
+                      <path
+                        d="M135 70 C145 85, 155 95, 160 105 C165 110, 160 115, 150 110 C140 105, 130 90, 125 75"
+                        fill="url(#hairGradient)"
+                        opacity="0.8"
+                      />
+                      
+                      {/* Face */}
+                      <ellipse cx="90" cy="65" rx="20" ry="25" fill="#ff69b4" opacity="0.9" />
+                      
+                      {/* Closed eyes with eyelashes */}
+                      <path d="M80 60 C82 58, 85 58, 87 60" stroke="#1a1a1a" strokeWidth="2" fill="none" />
+                      <path d="M93 60 C95 58, 98 58, 100 60" stroke="#1a1a1a" strokeWidth="2" fill="none" />
+                      
+                      {/* Small eyelashes */}
+                      <line x1="79" y1="58" x2="78" y2="55" stroke="#1a1a1a" strokeWidth="1" />
+                      <line x1="83" y1="57" x2="82" y2="54" stroke="#1a1a1a" strokeWidth="1" />
+                      <line x1="87" y1="58" x2="88" y2="55" stroke="#1a1a1a" strokeWidth="1" />
+                      
+                      <line x1="93" y1="58" x2="92" y2="55" stroke="#1a1a1a" strokeWidth="1" />
+                      <line x1="97" y1="57" x2="98" y2="54" stroke="#1a1a1a" strokeWidth="1" />
+                      <line x1="101" y1="58" x2="102" y2="55" stroke="#1a1a1a" strokeWidth="1" />
+                      
+                      {/* Lips */}
+                      <ellipse cx="90" cy="75" rx="6" ry="3" fill="#dc143c" />
+                    </svg>
+                  </div>
+                  
+                  {/* BLISS COSMETICS text */}
                   <div className="text-center">
-                    {/* Woman silhouette with flowing hair */}
-                    <div className="mb-6">
-                      <svg
-                        width="200"
-                        height="150"
-                        viewBox="0 0 200 150"
-                        className="mx-auto"
-                      >
-                        <defs>
-                          <linearGradient id="hairGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style={{ stopColor: "#ff6b9d" }} />
-                            <stop offset="100%" style={{ stopColor: "#c44569" }} />
-                          </linearGradient>
-                        </defs>
-                        {/* Flowing hair */}
-                        <path
-                          d="M100 30 C120 25, 140 35, 150 55 C160 75, 155 95, 145 110 C135 125, 120 135, 100 140 C80 135, 65 125, 55 110 C45 95, 40 75, 50 55 C60 35, 80 25, 100 30 Z"
-                          fill="url(#hairGradient)"
-                          opacity="0.9"
-                        />
-                        {/* Face */}
-                        <ellipse cx="100" cy="70" rx="25" ry="30" fill="#ff6b9d" />
-                        {/* Eyes */}
-                        <circle cx="92" cy="65" r="2" fill="black" />
-                        <circle cx="108" cy="65" r="2" fill="black" />
-                        {/* Lips */}
-                        <ellipse cx="100" cy="75" rx="4" ry="2" fill="#c44569" />
-                      </svg>
-                    </div>
-                    
-                    <img 
-                      src="/lovable-uploads/04db6da8-a3b6-4410-b4d2-b1ae2f3993f9.png" 
-                      alt="Bliss Cosmetics Logo" 
-                      className="w-32 h-auto mx-auto mb-2"
-                    />
-                    <div className="text-white">
-                      <h1 className="text-4xl md:text-5xl font-bold tracking-wider">BLISS</h1>
-                      <p className="text-lg tracking-[0.3em] mt-1">COSMETICS</p>
-                    </div>
+                    <h1 className="text-white text-4xl md:text-5xl font-bold tracking-[0.2em] mb-2">
+                      BLISS
+                    </h1>
+                    <p className="text-white text-lg tracking-[0.3em] font-light">
+                      COSMETICS
+                    </p>
                   </div>
                 </div>
               </div>
 
               {/* Content Section */}
-              <div className="flex-1 text-center lg:text-left">
-                <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-black mb-4">
-                  Product
-                  <br />
+              <div className="flex-1 text-left ml-8 md:ml-16">
+                <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold text-black leading-tight mb-6">
+                  Product<br />
                   Catalog
                 </h2>
-                <p className="text-xl md:text-2xl text-black/80 mb-8 font-medium">
+                <p className="text-xl md:text-2xl text-black/80 mb-10 font-medium">
                   Choose what's good for you
                 </p>
                 <Link to="/catalog">
-                  <Button 
-                    size="lg" 
-                    className="bg-white/90 text-black hover:bg-white text-lg px-8 py-6 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                  <button 
+                    className="bg-white/95 text-black px-8 py-4 rounded-xl text-lg font-semibold shadow-lg hover:bg-white hover:shadow-xl transition-all duration-300 border border-black/10"
                   >
                     View products
-                  </Button>
+                  </button>
                 </Link>
               </div>
             </div>
