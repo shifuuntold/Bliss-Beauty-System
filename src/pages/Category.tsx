@@ -80,23 +80,23 @@ const Category = () => {
             {loading ? (
               <div className="text-center py-10">Loading products...</div>
             ) : (
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <div className="space-y-4">
                 {categoryProducts.map((product) => (
-                  <div key={product.id} className="space-y-2">
-                    <div className="group h-full overflow-hidden transition-transform will-change-transform hover:-translate-y-0.5 rounded-lg border bg-card">
-                       {product.category.toLowerCase() !== 'braids' && (
-                         <div className="relative aspect-square overflow-hidden">
-                           <img
-                             src={product.image_url || "/placeholder.svg"}
-                             alt={`${product.name} product image`}
-                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                             loading="lazy"
-                           />
-                         </div>
-                       )}
-                      <div className="p-4 space-y-3">
+                  <div key={product.id} className="group overflow-hidden transition-transform will-change-transform hover:-translate-y-0.5 rounded-lg border bg-card">
+                    <div className="flex gap-4 p-4">
+                      {product.category.toLowerCase() !== 'braids' && (
+                        <div className="relative w-24 h-24 flex-shrink-0 overflow-hidden rounded-lg">
+                          <img
+                            src={product.image_url || "/placeholder.svg"}
+                            alt={`${product.name} product image`}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+                      <div className="flex-1 space-y-3">
                         <div>
-                          <h3 className="text-base font-semibold truncate">{product.name}</h3>
+                          <h3 className="text-base font-semibold">{product.name}</h3>
                           <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
                           <p className="mt-2 text-lg font-semibold">{formatKsh(getPrice(product, shop, priceType))}</p>
                         </div>
