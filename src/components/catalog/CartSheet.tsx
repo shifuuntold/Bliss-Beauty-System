@@ -96,37 +96,38 @@ Please confirm availability and delivery details. Thank you!`;
           )}
         </Button>
       </SheetTrigger>
-      <SheetContent className="w-full sm:max-w-lg">
+      <SheetContent className="w-full sm:max-w-lg flex flex-col">
         <SheetHeader>
           <SheetTitle>Shopping Cart ({totalItems} items)</SheetTitle>
         </SheetHeader>
         
-        <div className="flex flex-col h-full">
-          <div className="flex-1 space-y-4 py-4">
+        <div className="flex flex-col flex-1 min-h-0">
+          <div className="flex-1 space-y-4 py-4 overflow-y-auto">
             {items.length === 0 ? (
               <p className="text-center text-muted-foreground py-8">Your cart is empty</p>
             ) : (
               <>
-                        {items.map((item) => {
-                          const price = getPrice(item.product, priceType);
+                {items.map((item) => {
+                  const price = getPrice(item.product, priceType);
                   return (
                     <div key={item.product.id} className="flex gap-3 p-3 border rounded-lg">
                       <img
                         src={item.product.image_url || "/placeholder.svg"}
                         alt={item.product.name}
-                        className="w-16 h-16 object-cover rounded"
+                        className="w-12 h-12 sm:w-16 sm:h-16 object-cover rounded"
                       />
-                      <div className="flex-1 space-y-2">
+                      <div className="flex-1 space-y-2 min-w-0">
                         <div>
-                          <h4 className="font-medium text-sm">{item.product.name}</h4>
+                          <h4 className="font-medium text-sm truncate">{item.product.name}</h4>
                           <p className="text-xs text-muted-foreground">{item.product.category}</p>
                           <p className="text-sm font-semibold">{formatKsh(price)}</p>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1 sm:gap-2">
                           <Button
                             variant="outline"
                             size="sm"
                             onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                            className="h-7 w-7 p-0"
                           >
                             <Minus className="w-3 h-3" />
                           </Button>
@@ -134,13 +135,14 @@ Please confirm availability and delivery details. Thank you!`;
                             type="number"
                             value={item.quantity}
                             onChange={(e) => updateQuantity(item.product.id, parseInt(e.target.value) || 1)}
-                            className="w-16 text-center"
+                            className="w-12 sm:w-16 text-center text-sm h-7"
                             min="1"
                           />
                           <Button
                             variant="outline"
                             size="sm"
                             onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                            className="h-7 w-7 p-0"
                           >
                             <Plus className="w-3 h-3" />
                           </Button>
@@ -148,6 +150,7 @@ Please confirm availability and delivery details. Thank you!`;
                             variant="outline"
                             size="sm"
                             onClick={() => removeFromCart(item.product.id)}
+                            className="h-7 w-7 p-0 ml-auto"
                           >
                             <Trash2 className="w-3 h-3" />
                           </Button>
@@ -161,7 +164,7 @@ Please confirm availability and delivery details. Thank you!`;
           </div>
 
           {items.length > 0 && (
-            <div className="border-t pt-4 space-y-4">
+            <div className="border-t pt-4 space-y-4 flex-shrink-0">
               <div className="flex justify-between text-lg font-semibold">
                 <span>Total:</span>
                 <span>{formatKsh(totalPrice)}</span>

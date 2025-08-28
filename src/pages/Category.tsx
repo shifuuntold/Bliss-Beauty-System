@@ -46,19 +46,20 @@ const Category = () => {
 
       <Header />
       <main>
-        <section className="py-6 md:py-10">
-          <div className="container mx-auto space-y-6">
-            <div className="flex items-center gap-4">
-              <Link to="/">
-                <Button variant="outline" size="sm">
+        <section className="py-4 sm:py-6 md:py-10">
+          <div className="container mx-auto space-y-4 sm:space-y-6 px-4 sm:px-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+              <Link to="/catalog">
+                <Button variant="outline" size="sm" className="w-full sm:w-auto">
                   <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Catalogue
+                  <span className="hidden sm:inline">Back to Catalogue</span>
+                  <span className="sm:hidden">Back</span>
                 </Button>
               </Link>
-              <h1 className="text-2xl font-bold capitalize">{category}</h1>
+              <h1 className="text-xl sm:text-2xl font-bold capitalize">{category}</h1>
             </div>
 
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-3 sm:gap-4 md:flex-row md:items-center md:justify-between">
               <div className="w-full md:max-w-md">
                 <Input
                   value={query}
@@ -67,7 +68,7 @@ const Category = () => {
                   aria-label="Search products"
                 />
               </div>
-              <div className="flex gap-3 items-center">
+              <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 items-stretch sm:items-center">
                 <CartSheet priceType={priceType} />
                 <ShopPriceControls
                   shop={shop}
@@ -81,12 +82,12 @@ const Category = () => {
             {loading ? (
               <div className="text-center py-10">Loading products...</div>
             ) : (
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
                 {categoryProducts.map((product) => (
                   <div key={product.id} className="group overflow-hidden transition-transform will-change-transform hover:-translate-y-0.5 rounded-lg border bg-card">
-                    <div className="flex gap-4 p-4">
+                    <div className="flex gap-3 sm:gap-4 p-3 sm:p-4">
                       {product.category.toLowerCase() !== 'braids' && (
-                        <div className="relative w-24 h-24 flex-shrink-0 overflow-hidden rounded-lg">
+                        <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 overflow-hidden rounded-lg">
                           <img
                             src={product.image_url || "/placeholder.svg"}
                             alt={`${product.name} product image`}
@@ -95,11 +96,11 @@ const Category = () => {
                           />
                         </div>
                       )}
-                      <div className="flex-1 space-y-3">
+                      <div className="flex-1 space-y-2 sm:space-y-3 min-w-0">
                         <div>
-                          <h3 className="text-base font-semibold">{product.name}</h3>
+                          <h3 className="text-sm sm:text-base font-semibold truncate">{product.name}</h3>
                           <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
-                          <p className="mt-2 text-lg font-semibold">{formatKsh(getPrice(product, shop, priceType))}</p>
+                          <p className="mt-1 sm:mt-2 text-base sm:text-lg font-semibold">{formatKsh(getPrice(product, shop, priceType))}</p>
                         </div>
                         <ProductQuantitySelector product={product} />
                       </div>
@@ -115,14 +116,14 @@ const Category = () => {
               </div>
             )}
 
-            <div className="text-center space-y-4 pt-8">
-              <div className="bg-primary/10 border border-primary/20 rounded-lg p-6">
+            <div className="text-center space-y-4 pt-6 sm:pt-8">
+              <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 sm:p-6">
                 <h3 className="text-lg font-semibold mb-2">🚚 Free Delivery Available!</h3>
-                <p className="text-muted-foreground mb-4">
+                <p className="text-sm sm:text-base text-muted-foreground mb-4">
                   We deliver to your location! Select products, add them to cart, and place your order via WhatsApp.
                   Delivery from our shops to Machakos and Tala areas.
                 </p>
-                <WhatsAppButton className="px-8" />
+                <WhatsAppButton className="px-6 sm:px-8 w-full sm:w-auto" />
               </div>
             </div>
           </div>

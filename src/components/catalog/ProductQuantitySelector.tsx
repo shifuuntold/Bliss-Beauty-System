@@ -29,12 +29,13 @@ const ProductQuantitySelector = ({ product, className }: ProductQuantitySelector
 
   return (
     <div className={`space-y-2 ${className}`}>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1 sm:gap-2">
         <Button
           variant="outline"
           size="sm"
           onClick={decrementQuantity}
           disabled={quantity <= 1}
+          className="h-8 w-8 p-0"
         >
           <Minus className="w-3 h-3" />
         </Button>
@@ -42,13 +43,14 @@ const ProductQuantitySelector = ({ product, className }: ProductQuantitySelector
           type="number"
           value={quantity}
           onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
-          className="w-16 text-center"
+          className="w-12 sm:w-16 text-center h-8"
           min="1"
         />
         <Button
           variant="outline"
           size="sm"
           onClick={incrementQuantity}
+          className="h-8 w-8 p-0"
         >
           <Plus className="w-3 h-3" />
         </Button>
@@ -56,10 +58,11 @@ const ProductQuantitySelector = ({ product, className }: ProductQuantitySelector
       <Button
         onClick={handleAddToCart}
         size="sm"
-        className="w-full"
+        className="w-full h-8 text-sm"
       >
-        <ShoppingCart className="w-4 h-4 mr-2" />
-        Add to Cart
+        <ShoppingCart className="w-3 h-3 mr-1 sm:w-4 sm:h-4 sm:mr-2" />
+        <span className="hidden sm:inline">Add to Cart</span>
+        <span className="sm:hidden">Add</span>
       </Button>
     </div>
   );

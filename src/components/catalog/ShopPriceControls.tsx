@@ -14,10 +14,10 @@ export interface ShopPriceControlsProps {
 
 const ShopPriceControls = ({ shop, onShopChange, priceType, onPriceTypeChange }: ShopPriceControlsProps) => {
   return (
-    <div className="flex flex-col md:flex-row md:items-center gap-3">
-      <div className="w-full md:w-64">
+    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+      <div className="w-full sm:w-48 md:w-64">
         <Select value={shop} onValueChange={(v) => onShopChange(v as Shop)}>
-          <SelectTrigger aria-label="Select shop">
+          <SelectTrigger aria-label="Select shop" className="w-full">
             <SelectValue placeholder="Select shop" />
           </SelectTrigger>
           <SelectContent>
@@ -27,13 +27,14 @@ const ShopPriceControls = ({ shop, onShopChange, priceType, onPriceTypeChange }:
         </Select>
       </div>
 
-      <Separator className="md:h-10 md:w-px" />
+      <Separator className="hidden sm:block sm:h-6 md:h-10 sm:w-px" />
 
-      <div className="inline-flex rounded-md border p-1 bg-background">
+      <div className="flex rounded-md border p-1 bg-background w-full sm:w-auto">
         <Button
           variant={priceType === "retail" ? "default" : "secondary"}
           size="sm"
           onClick={() => onPriceTypeChange("retail")}
+          className="flex-1 sm:flex-none"
         >
           Retail
         </Button>
@@ -41,6 +42,7 @@ const ShopPriceControls = ({ shop, onShopChange, priceType, onPriceTypeChange }:
           variant={priceType === "wholesale" ? "default" : "secondary"}
           size="sm"
           onClick={() => onPriceTypeChange("wholesale")}
+          className="flex-1 sm:flex-none"
         >
           Wholesale
         </Button>

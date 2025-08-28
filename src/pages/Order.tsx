@@ -76,9 +76,9 @@ const Order = () => {
                   aria-label="Search products"
                 />
               </div>
-              <div className="flex gap-3 items-center">
+              <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
                 <CartSheet />
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 order-3 sm:order-none">
                   <span className="text-sm font-medium">Price Type:</span>
                   <Select value={priceType} onValueChange={(v) => setPriceType(v as PriceType)}>
                     <SelectTrigger className="w-32">
@@ -90,8 +90,8 @@ const Order = () => {
                     </SelectContent>
                   </Select>
                 </div>
-                <Link to="/catalog">
-                  <Button variant="outline">Browse Catalog</Button>
+                <Link to="/catalog" className="order-1 sm:order-none">
+                  <Button variant="outline" className="w-full sm:w-auto">Browse Catalog</Button>
                 </Link>
               </div>
             </div>
@@ -101,7 +101,7 @@ const Order = () => {
             {loading ? (
               <div className="text-center py-8">Loading products...</div>
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+              <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {filtered.map((product) => {
                   const price = getPrice(product, priceType);
                   return (
@@ -132,23 +132,23 @@ const Order = () => {
             )}
 
             <div className="text-center space-y-4 pt-8">
-              <div className="bg-primary/10 border border-primary/20 rounded-lg p-6">
+              <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 sm:p-6">
                 <h3 className="text-lg font-semibold mb-2">Free Delivery Available!</h3>
-                <p className="text-muted-foreground mb-4">
+                <p className="text-sm sm:text-base text-muted-foreground mb-4">
                   Add products to your cart and place your order via WhatsApp. 
                   All orders use Tala shop prices with delivery to Machakos and Tala areas.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-                  <WhatsAppButton className="px-8" />
-                  <CallButton className="px-8" />
+                <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center items-center">
+                  <WhatsAppButton className="px-8 w-full sm:w-auto" />
+                  <CallButton className="px-8 w-full sm:w-auto" />
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <footer id="contact" className="border-t py-10">
-          <div className="container mx-auto grid gap-6 text-sm md:grid-cols-2 lg:grid-cols-3">
+        <footer id="contact" className="border-t py-6 sm:py-10">
+          <div className="container mx-auto grid gap-4 sm:gap-6 text-sm grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 px-4 sm:px-6">
             <div>
               <p className="font-medium text-lg mb-3">Bliss Beauty & Cosmetics</p>
               <p className="text-muted-foreground">Kenya • Retail & Wholesale</p>

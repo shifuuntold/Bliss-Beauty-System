@@ -12,38 +12,38 @@ const LandingPage = () => {
       </Helmet>
 
       <main 
-        className="min-h-screen flex items-center justify-center p-8"
+        className="min-h-screen flex items-center justify-center p-4 sm:p-8"
         style={{
           background: "linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #dc143c 100%)"
         }}
       >
         <div className="w-full max-w-6xl mx-auto">
           {/* Sprig & Sky brand text */}
-          <div className="mb-12">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full border-2 border-black/40 flex items-center justify-center">
-                <div className="w-4 h-4 rounded-full bg-black/40"></div>
+          <div className="mb-6 sm:mb-12">
+            <div className="flex items-center gap-2 sm:gap-3 justify-center sm:justify-start">
+              <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-black/40 flex items-center justify-center">
+                <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-black/40"></div>
               </div>
-              <h2 className="text-2xl font-medium text-black/70">
+              <h2 className="text-xl sm:text-2xl font-medium text-black/70">
                 Sprig & Sky
               </h2>
             </div>
           </div>
 
-          <div className="flex items-center gap-16">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-16">
             {/* Logo Section */}
-            <div className="flex-shrink-0">
+            <div className="flex-shrink-0 flex justify-center lg:justify-start">
               <div 
-                className="w-96 h-96 rounded-3xl flex flex-col items-center justify-center p-8 relative"
+                className="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-2xl sm:rounded-3xl flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 relative"
                 style={{ backgroundColor: "#1a1a1a" }}
               >
                 {/* Woman silhouette with flowing hair */}
-                <div className="mb-6">
+                <div className="mb-4 sm:mb-6">
                   <svg
-                    width="200"
-                    height="140"
+                    width="160"
+                    height="112"
                     viewBox="0 0 200 140"
-                    className="mx-auto"
+                    className="mx-auto sm:w-[180px] sm:h-[126px] lg:w-[200px] lg:h-[140px]"
                   >
                     <defs>
                       <linearGradient id="hairGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -103,10 +103,10 @@ const LandingPage = () => {
                 
                 {/* BLISS COSMETICS text */}
                 <div className="text-center">
-                  <h1 className="text-white text-5xl font-bold tracking-[0.2em] mb-2">
+                  <h1 className="text-white text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.2em] mb-1 sm:mb-2">
                     BLISS
                   </h1>
-                  <p className="text-white text-xl tracking-[0.3em] font-light">
+                  <p className="text-white text-sm sm:text-lg lg:text-xl tracking-[0.3em] font-light">
                     COSMETICS
                   </p>
                 </div>
@@ -114,17 +114,17 @@ const LandingPage = () => {
             </div>
 
             {/* Content Section */}
-            <div className="flex-1 text-left">
-              <h2 className="text-8xl font-bold text-black leading-tight mb-6">
+            <div className="flex-1 text-center lg:text-left">
+              <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold text-black leading-tight mb-4 sm:mb-6">
                 Product<br />
                 Catalog
               </h2>
-              <p className="text-2xl text-black/70 mb-12 font-medium">
+              <p className="text-lg sm:text-xl lg:text-2xl text-black/70 mb-8 sm:mb-12 font-medium">
                 Choose what's good for you
               </p>
               <Link to="/catalog">
                 <button 
-                  className="bg-white/90 text-black px-8 py-4 rounded-xl text-lg font-semibold shadow-lg hover:bg-white hover:shadow-xl transition-all duration-300"
+                  className="bg-white/90 text-black px-6 py-3 sm:px-8 sm:py-4 rounded-xl text-base sm:text-lg font-semibold shadow-lg hover:bg-white hover:shadow-xl transition-all duration-300"
                 >
                   View products
                 </button>

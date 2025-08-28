@@ -51,8 +51,9 @@ const WhatsAppButton = ({ productName, className }: WhatsAppButtonProps) => {
       onClick={handleWhatsAppClick}
       className={className}
     >
-      <MessageCircle className="w-4 h-4 mr-2" />
-      Order via WhatsApp
+      <MessageCircle className="w-3 h-3 mr-1 sm:w-4 sm:h-4 sm:mr-2" />
+      <span className="hidden sm:inline">Order via WhatsApp</span>
+      <span className="sm:hidden">WhatsApp</span>
     </Button>
   );
 };

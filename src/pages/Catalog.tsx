@@ -68,16 +68,18 @@ const Catalog = () => {
                   aria-label="Search products"
                 />
               </div>
-              <div className="flex gap-3 items-center">
-                <Link to="/order">
-                  <Button>Place Order</Button>
+              <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                <Link to="/order" className="order-1 sm:order-none">
+                  <Button className="w-full sm:w-auto">Place Order</Button>
                 </Link>
-                <ShopPriceControls
-                  shop={shop}
-                  onShopChange={setShop}
-                  priceType={priceType}
-                  onPriceTypeChange={setPriceType}
-                />
+                <div className="order-2 sm:order-none">
+                  <ShopPriceControls
+                    shop={shop}
+                    onShopChange={setShop}
+                    priceType={priceType}
+                    onPriceTypeChange={setPriceType}
+                  />
+                </div>
               </div>
             </div>
 
@@ -86,7 +88,7 @@ const Catalog = () => {
             {loading ? (
               <div className="text-center py-8">Loading products...</div>
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+              <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {filtered.map((product) => {
                   const price = getPrice(product, shop, priceType);
                   return (
@@ -116,21 +118,21 @@ const Catalog = () => {
             )}
 
             <div className="text-center space-y-4 pt-8">
-              <div className="bg-primary/10 border border-primary/20 rounded-lg p-6">
+              <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 sm:p-6">
                 <h3 className="text-lg font-semibold mb-2">Ready to Order?</h3>
-                <p className="text-muted-foreground mb-4">
+                <p className="text-sm sm:text-base text-muted-foreground mb-4">
                   Browse our products above and head to our ordering page to add items to your cart and place your order.
                 </p>
                 <Link to="/order">
-                  <Button size="lg">Go to Ordering Page</Button>
+                  <Button size="lg" className="w-full sm:w-auto">Go to Ordering Page</Button>
                 </Link>
               </div>
             </div>
           </div>
         </section>
 
-        <footer id="contact" className="border-t py-10">
-          <div className="container mx-auto grid gap-6 text-sm md:grid-cols-2 lg:grid-cols-3">
+        <footer id="contact" className="border-t py-6 sm:py-10">
+          <div className="container mx-auto grid gap-4 sm:gap-6 text-sm grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 px-4 sm:px-6">
             <div>
               <p className="font-medium text-lg mb-3">Bliss Beauty & Cosmetics</p>
               <p className="text-muted-foreground">Kenya • Retail & Wholesale</p>
