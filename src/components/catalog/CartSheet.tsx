@@ -10,10 +10,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 
-type Shop = "shop1" | "shop2";
 type PriceType = "retail" | "wholesale";
 
-const CartSheet = ({ shop, priceType }: { shop: Shop; priceType: PriceType }) => {
+const CartSheet = ({ priceType = "retail" }: { priceType?: PriceType } = {}) => {
   const { items, updateQuantity, removeFromCart, clearCart, totalItems } = useCart();
   const [whatsappNumbers, setWhatsappNumbers] = useState<{ machakos: string | null; tala: string | null }>({
     machakos: null,
@@ -40,16 +39,16 @@ const CartSheet = ({ shop, priceType }: { shop: Shop; priceType: PriceType }) =>
     fetchWhatsAppNumbers();
   }, []);
 
-  const getPrice = (product: any, shop: Shop, priceType: PriceType) => {
-    const shopKey = shop === "shop1" ? "tala" : "machakos";
-    return product[`price_${shopKey}_${priceType}`];
+  // Orders always use Tala prices (shop1)
+  const getPrice = (product: any, priceType: PriceType) => {
+    return product[`price_tala_${priceType}`];
   };
 
   const ksh = new Intl.NumberFormat("en-KE", { style: "currency", currency: "KES" }).format;
   const formatKsh = (amount: number) => ksh(amount).replace("KES", "Ksh");
 
   const totalPrice = items.reduce((sum, item) => {
-    const price = getPrice(item.product, shop, priceType);
+    const price = getPrice(item.product, priceType);
     return sum + (price * item.quantity);
   }, 0);
 
@@ -58,17 +57,16 @@ const CartSheet = ({ shop, priceType }: { shop: Shop; priceType: PriceType }) =>
     if (!selectedNumber || items.length === 0) return;
 
     const orderSummary = items.map(item => {
-      const price = getPrice(item.product, shop, priceType);
+      const price = getPrice(item.product, priceType);
       return `• ${item.quantity}x ${item.product.name} - ${formatKsh(price * item.quantity)}`;
     }).join('\n');
 
-    const shopName = shop === "shop1" ? "Tala" : "Machakos";
     const priceTypeText = priceType === "retail" ? "Retail" : "Wholesale";
     const deliveryLocation = selectedLocation === "machakos" ? "Machakos" : "Tala";
 
     const message = `Hi! I'd like to place an order from Bliss Beauty & Cosmetics:
 
-📍 Shop: ${shopName} (${priceTypeText} prices)
+📍 Shop: Tala (${priceTypeText} prices)
 🚚 Delivery from our shop to: ${deliveryLocation}
 
 ORDER DETAILS:
@@ -109,8 +107,8 @@ Please confirm availability and delivery details. Thank you!`;
               <p className="text-center text-muted-foreground py-8">Your cart is empty</p>
             ) : (
               <>
-                {items.map((item) => {
-                  const price = getPrice(item.product, shop, priceType);
+                        {items.map((item) => {
+                          const price = getPrice(item.product, priceType);
                   return (
                     <div key={item.product.id} className="flex gap-3 p-3 border rounded-lg">
                       <img

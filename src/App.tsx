@@ -10,8 +10,10 @@ import Category from "./pages/Category";
 import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
+import Order from "./pages/Order";
 import { AuthProvider } from "@/hooks/useAuth";
 import { AdminProvider } from "@/hooks/useAdmin";
+import { CartProvider } from "@/hooks/useCart";
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -22,17 +24,20 @@ const App = () => (
         <Sonner />
         <AuthProvider>
           <AdminProvider>
-            <BrowserRouter>
-              <Routes>
-                <Route path="/" element={<LandingPage />} />
-                <Route path="/catalog" element={<Catalog />} />
-                <Route path="/category/:category" element={<Category />} />
-                <Route path="/auth" element={<Auth />} />
-                <Route path="/admin" element={<Admin />} />
-                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </BrowserRouter>
+            <CartProvider>
+              <BrowserRouter>
+                <Routes>
+                  <Route path="/" element={<LandingPage />} />
+                  <Route path="/catalog" element={<Catalog />} />
+                  <Route path="/order" element={<Order />} />
+                  <Route path="/category/:category" element={<Category />} />
+                  <Route path="/auth" element={<Auth />} />
+                  <Route path="/admin" element={<Admin />} />
+                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </BrowserRouter>
+            </CartProvider>
           </AdminProvider>
         </AuthProvider>
       </TooltipProvider>

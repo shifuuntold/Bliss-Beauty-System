@@ -25,6 +25,7 @@ const Category = () => {
     );
   }, [products, category, query]);
 
+  // Orders use Tala prices (shop1) - keeping shop controls for display comparison
   const getPrice = (product: any, shop: Shop, priceType: PriceType) => {
     const shopKey = shop === "shop1" ? "tala" : "machakos";
     return product[`price_${shopKey}_${priceType}`];
@@ -67,7 +68,7 @@ const Category = () => {
                 />
               </div>
               <div className="flex gap-3 items-center">
-                <CartSheet shop={shop} priceType={priceType} />
+                <CartSheet priceType={priceType} />
                 <ShopPriceControls
                   shop={shop}
                   onShopChange={setShop}

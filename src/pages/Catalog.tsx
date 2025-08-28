@@ -5,15 +5,14 @@ import Hero from "@/components/site/Hero";
 import CategoryNav from "@/components/catalog/CategoryNav";
 import { Link } from "react-router-dom";
 import ShopPriceControls, { PriceType, Shop } from "@/components/catalog/ShopPriceControls";
-import ProductQuantitySelector from "@/components/catalog/ProductQuantitySelector";
-import CartSheet from "@/components/catalog/CartSheet";
 import WhatsAppButton from "@/components/catalog/WhatsAppButton";
 import CallButton from "@/components/catalog/CallButton";
 import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { useProducts } from "@/hooks/useProducts";
 
-const Index = () => {
+const Catalog = () => {
   const { products, loading } = useProducts();
   const [shop, setShop] = useState<Shop>("shop1");
   const [priceType, setPriceType] = useState<PriceType>("retail");
@@ -48,9 +47,9 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Bliss Beauty & Cosmetics | Kenya Beauty Catalogue</title>
-        <meta name="description" content="Browse weaves, braids, lotions, perfumes & more at Bliss Beauty & Cosmetics. Two shops with retail & wholesale prices." />
-        <link rel="canonical" href="/" />
+        <title>Product Catalog | Bliss Beauty & Cosmetics</title>
+        <meta name="description" content="Browse our complete catalog of weaves, braids, lotions, perfumes & more at Bliss Beauty & Cosmetics." />
+        <link rel="canonical" href="/catalog" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
@@ -70,7 +69,9 @@ const Index = () => {
                 />
               </div>
               <div className="flex gap-3 items-center">
-                <CartSheet shop={shop} priceType={priceType} />
+                <Link to="/order">
+                  <Button>Place Order</Button>
+                </Link>
                 <ShopPriceControls
                   shop={shop}
                   onShopChange={setShop}
@@ -82,17 +83,47 @@ const Index = () => {
 
             <CategoryNav categories={categories} active={activeCategory} onChange={setActiveCategory} />
             
+            {loading ? (
+              <div className="text-center py-8">Loading products...</div>
+            ) : (
+              <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                {filtered.map((product) => {
+                  const price = getPrice(product, shop, priceType);
+                  return (
+                    <Card key={product.id} className="group h-full overflow-hidden transition-transform will-change-transform hover:-translate-y-0.5">
+                      <CardHeader className="p-0">
+                        <div className="relative aspect-square overflow-hidden">
+                          <img
+                            src={product.image_url || "/placeholder.svg"}
+                            alt={`${product.name} product image`}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            loading="lazy"
+                          />
+                        </div>
+                      </CardHeader>
+                      <CardContent className="p-4">
+                        <CardTitle className="text-base truncate">{product.name}</CardTitle>
+                        <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
+                        <p className="mt-2 text-lg font-semibold">{formatKsh(price)}</p>
+                      </CardContent>
+                      <CardFooter className="p-4 pt-0">
+                        <Button variant="secondary" size="sm" className="w-full">View Details</Button>
+                      </CardFooter>
+                    </Card>
+                  );
+                })}
+              </div>
+            )}
+
             <div className="text-center space-y-4 pt-8">
               <div className="bg-primary/10 border border-primary/20 rounded-lg p-6">
-                <h3 className="text-lg font-semibold mb-2">Free Delivery Available!</h3>
+                <h3 className="text-lg font-semibold mb-2">Ready to Order?</h3>
                 <p className="text-muted-foreground mb-4">
-                  We deliver to your location! Browse our categories above, select products, and place your order via WhatsApp.
-                  Delivery from our shops to Machakos and Tala areas.
+                  Browse our products above and head to our ordering page to add items to your cart and place your order.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-                  <WhatsAppButton className="px-8" />
-                  <CallButton className="px-8" />
-                </div>
+                <Link to="/order">
+                  <Button size="lg">Go to Ordering Page</Button>
+                </Link>
               </div>
             </div>
           </div>
@@ -127,4 +158,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default Catalog;
