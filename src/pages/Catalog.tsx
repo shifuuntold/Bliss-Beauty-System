@@ -55,7 +55,14 @@ const Catalog = () => {
 
       <Navigation />
       <main>
-        <Hero />
+        <section className="pt-32 pb-12 bg-gradient-to-b from-accent/20 to-background">
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="text-center space-y-4">
+              <h1 className="text-4xl sm:text-5xl font-light text-primary">Product Catalog</h1>
+              <p className="text-lg text-muted-foreground">Browse our complete collection of beauty products</p>
+            </div>
+          </div>
+        </section>
 
         <section id="catalogue" className="py-10 md:py-14">
           <div className="container mx-auto space-y-6">

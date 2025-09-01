@@ -16,12 +16,7 @@ const LandingPage = () => {
       
       {/* Hero Section */}
       <main className="pt-16">
-        <section 
-          className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8"
-          style={{
-            background: "linear-gradient(135deg, hsl(var(--primary-accent) / 0.05) 0%, hsl(var(--accent) / 0.1) 50%, hsl(var(--muted)) 100%)"
-          }}
-        >
+        <section className="pt-32 pb-12 bg-gradient-to-b from-accent/20 to-background">
         <div className="w-full max-w-7xl mx-auto">
           {/* Minimal brand text */}
           <div className="mb-8 sm:mb-16">

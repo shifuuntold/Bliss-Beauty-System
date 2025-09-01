@@ -128,4 +128,14 @@ All colors MUST be HSL.
       padding-right: 1rem;
     }
   }
+
+  /* Custom scrollbar for categories */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
 }

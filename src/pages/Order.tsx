@@ -56,7 +56,7 @@ const Order = () => {
 
       <Navigation />
       <main>
-        <section className="pt-24 pb-12 bg-gradient-to-b from-accent/20 to-background">
+        <section className="pt-32 pb-12 bg-gradient-to-b from-accent/20 to-background">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="text-center space-y-4">
               <h1 className="text-4xl sm:text-5xl font-light text-primary">Place Your Order</h1>
