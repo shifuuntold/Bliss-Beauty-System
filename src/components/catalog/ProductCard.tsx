@@ -26,31 +26,47 @@ export interface ProductCardProps {
 
 const ProductCard = ({ product, shop, priceType, onRemove }: ProductCardProps) => {
   const price = product.prices[shop][priceType];
+  
+  // If no image, render as simple text item
+  if (!product.image || product.image === "/placeholder.svg") {
+    return (
+      <div className="p-4 bg-background border border-border rounded-lg hover:shadow-[--shadow-card] transition-shadow">
+        <h3 className="font-medium text-foreground">{product.name}</h3>
+        <p className="text-sm text-muted-foreground mt-1">{product.category}</p>
+        <p className="text-lg font-semibold text-primary mt-2">{kes.format(price)}</p>
+        {onRemove && (
+          <Button variant="outline" size="sm" className="mt-3" onClick={() => onRemove(product.id)} aria-label={`Remove ${product.name}`}>
+            Remove
+          </Button>
+        )}
+      </div>
+    );
+  }
+
   return (
-    <Card className="group h-full overflow-hidden transition-transform will-change-transform hover:-translate-y-0.5">
+    <Card className="group h-full overflow-hidden transition-all duration-300 hover:shadow-[--shadow-card] hover:-translate-y-1 rounded-xl border-0 shadow-[--shadow-soft]">
       <CardHeader className="p-0">
-        <div className="relative aspect-square overflow-hidden">
+        <div className="relative aspect-square overflow-hidden rounded-t-xl">
           <img
             src={product.image}
             alt={`${product.name} product image`}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
             loading="lazy"
           />
         </div>
       </CardHeader>
       <CardContent className="p-4">
-        <CardTitle className="text-base truncate">{product.name}</CardTitle>
+        <CardTitle className="text-base font-medium text-primary truncate">{product.name}</CardTitle>
         <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
-        <p className="mt-2 text-lg font-semibold">{kes.format(price)}</p>
+        <p className="mt-3 text-lg font-semibold text-foreground">{kes.format(price)}</p>
       </CardContent>
-      <CardFooter className="p-4 pt-0 flex gap-2">
-        <Button variant="secondary" size="sm">View</Button>
-        {onRemove && (
-          <Button variant="outline" size="sm" onClick={() => onRemove(product.id)} aria-label={`Remove ${product.name}`}>
+      {onRemove && (
+        <CardFooter className="p-4 pt-0">
+          <Button variant="outline" size="sm" onClick={() => onRemove(product.id)} aria-label={`Remove ${product.name}`} className="w-full">
             Remove
           </Button>
-        )}
-      </CardFooter>
+        </CardFooter>
+      )}
     </Card>
   );
 };

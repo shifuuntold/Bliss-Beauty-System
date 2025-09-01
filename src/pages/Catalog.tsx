@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useMemo, useState } from "react";
-import Header from "@/components/site/Header";
+import Navigation from "@/components/site/Navigation";
 import Hero from "@/components/site/Hero";
 import CategoryNav from "@/components/catalog/CategoryNav";
 import { Link } from "react-router-dom";
@@ -53,7 +53,7 @@ const Catalog = () => {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <Header />
+      <Navigation />
       <main>
         <Hero />
 
@@ -91,26 +91,35 @@ const Catalog = () => {
               <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {filtered.map((product) => {
                   const price = getPrice(product, shop, priceType);
+                  
+                  // If no image, render as simple text item
+                  if (!product.image_url || product.image_url === "/placeholder.svg") {
+                    return (
+                      <div key={product.id} className="p-4 bg-background border border-border rounded-xl hover:shadow-[--shadow-card] transition-shadow">
+                        <h3 className="font-medium text-primary">{product.name}</h3>
+                        <p className="text-sm text-muted-foreground mt-1">{product.category}</p>
+                        <p className="text-lg font-semibold text-foreground mt-2">{formatKsh(price)}</p>
+                      </div>
+                    );
+                  }
+
                   return (
-                    <Card key={product.id} className="group h-full overflow-hidden transition-transform will-change-transform hover:-translate-y-0.5">
+                    <Card key={product.id} className="group h-full overflow-hidden transition-all duration-300 hover:shadow-[--shadow-card] hover:-translate-y-1 rounded-xl border-0 shadow-[--shadow-soft]">
                       <CardHeader className="p-0">
-                        <div className="relative aspect-square overflow-hidden">
+                        <div className="relative aspect-square overflow-hidden rounded-t-xl">
                           <img
-                            src={product.image_url || "/placeholder.svg"}
+                            src={product.image_url}
                             alt={`${product.name} product image`}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                             loading="lazy"
                           />
                         </div>
                       </CardHeader>
                       <CardContent className="p-4">
-                        <CardTitle className="text-base truncate">{product.name}</CardTitle>
+                        <CardTitle className="text-base font-medium text-primary truncate">{product.name}</CardTitle>
                         <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
-                        <p className="mt-2 text-lg font-semibold">{formatKsh(price)}</p>
+                        <p className="mt-3 text-lg font-semibold text-foreground">{formatKsh(price)}</p>
                       </CardContent>
-                      <CardFooter className="p-4 pt-0">
-                        <Button variant="secondary" size="sm" className="w-full">View Details</Button>
-                      </CardFooter>
                     </Card>
                   );
                 })}

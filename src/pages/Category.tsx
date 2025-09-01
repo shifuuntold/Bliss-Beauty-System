@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import Header from "@/components/site/Header";
+import Navigation from "@/components/site/Navigation";
 import ShopPriceControls, { PriceType, Shop } from "@/components/catalog/ShopPriceControls";
 import ProductQuantitySelector from "@/components/catalog/ProductQuantitySelector";
 import CartSheet from "@/components/catalog/CartSheet";
@@ -44,10 +44,20 @@ const Category = () => {
         <link rel="canonical" href={`/category/${category}`} />
       </Helmet>
 
-      <Header />
+      <Navigation />
+      
       <main>
-        <section className="py-4 sm:py-6 md:py-10">
-          <div className="container mx-auto space-y-4 sm:space-y-6 px-4 sm:px-6">
+        <section className="pt-24 pb-12 bg-gradient-to-b from-accent/20 to-background">
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="text-center space-y-4">
+              <h1 className="text-4xl sm:text-5xl font-light text-primary capitalize">{category} Products</h1>
+              <p className="text-lg text-muted-foreground">Browse our {category} collection</p>
+            </div>
+          </div>
+        </section>
+        
+        <section className="py-10 md:py-14">
+          <div className="container mx-auto space-y-6 px-4 sm:px-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
               <Link to="/catalog">
                 <Button variant="outline" size="sm" className="w-full sm:w-auto">
@@ -56,7 +66,6 @@ const Category = () => {
                   <span className="sm:hidden">Back</span>
                 </Button>
               </Link>
-              <h1 className="text-xl sm:text-2xl font-bold capitalize">{category}</h1>
             </div>
 
             <div className="flex flex-col gap-3 sm:gap-4 md:flex-row md:items-center md:justify-between">
@@ -82,7 +91,7 @@ const Category = () => {
             {loading ? (
               <div className="text-center py-10">Loading products...</div>
             ) : (
-            <div className="space-y-3 sm:space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 {categoryProducts.map((product) => (
                   <div key={product.id} className="group overflow-hidden transition-transform will-change-transform hover:-translate-y-0.5 rounded-lg border bg-card">
                     <div className="flex gap-3 sm:gap-4 p-3 sm:p-4">
@@ -117,13 +126,12 @@ const Category = () => {
             )}
 
             <div className="text-center space-y-4 pt-6 sm:pt-8">
-              <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 sm:p-6">
-                <h3 className="text-lg font-semibold mb-2">🚚 Free Delivery Available!</h3>
-                <p className="text-sm sm:text-base text-muted-foreground mb-4">
-                  We deliver to your location! Select products, add them to cart, and place your order via WhatsApp.
-                  Delivery from our shops to Machakos and Tala areas.
+              <div className="bg-accent/30 border border-primary/10 rounded-xl p-6 sm:p-8 shadow-[--shadow-soft]">
+                <h3 className="text-xl font-medium text-primary mb-3">🚚 Free Delivery Available!</h3>
+                <p className="text-base sm:text-lg text-muted-foreground mb-6 leading-relaxed">
+                  Free delivery done within Machakos.
                 </p>
-                <WhatsAppButton className="px-6 sm:px-8 w-full sm:w-auto" />
+                <WhatsAppButton className="px-10 py-3 w-full sm:w-auto text-base" />
               </div>
             </div>
           </div>

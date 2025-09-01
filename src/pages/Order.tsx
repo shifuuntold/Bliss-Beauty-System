@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useMemo, useState } from "react";
-import Header from "@/components/site/Header";
+import Navigation from "@/components/site/Navigation";
 import CategoryNav from "@/components/catalog/CategoryNav";
 import { Link } from "react-router-dom";
 import ProductQuantitySelector from "@/components/catalog/ProductQuantitySelector";
@@ -54,13 +54,13 @@ const Order = () => {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <Header />
+      <Navigation />
       <main>
-        <section className="py-6 bg-primary/5">
-          <div className="container mx-auto">
-            <div className="text-center space-y-2">
-              <h1 className="text-3xl font-bold">Place Your Order</h1>
-              <p className="text-muted-foreground">All orders use Tala shop prices • Free delivery available</p>
+        <section className="pt-24 pb-12 bg-gradient-to-b from-accent/20 to-background">
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="text-center space-y-4">
+              <h1 className="text-4xl sm:text-5xl font-light text-primary">Place Your Order</h1>
+              <p className="text-lg text-muted-foreground">Free delivery done within Machakos</p>
             </div>
           </div>
         </section>
@@ -102,45 +102,55 @@ const Order = () => {
               <div className="text-center py-8">Loading products...</div>
             ) : (
               <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {filtered.map((product) => {
-                  const price = getPrice(product, priceType);
-                  return (
-                    <Card key={product.id} className="group h-full overflow-hidden transition-transform will-change-transform hover:-translate-y-0.5">
-                      <CardHeader className="p-0">
-                        <div className="relative aspect-square overflow-hidden">
-                          <img
-                            src={product.image_url || "/placeholder.svg"}
-                            alt={`${product.name} product image`}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                            loading="lazy"
-                          />
-                        </div>
-                      </CardHeader>
-                      <CardContent className="p-4">
-                        <CardTitle className="text-base truncate">{product.name}</CardTitle>
-                        <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
-                        <p className="mt-2 text-lg font-semibold">{formatKsh(price)}</p>
-                        <div className="mt-1 text-xs text-primary font-medium">Tala Shop • {priceType} price</div>
-                      </CardContent>
-                      <CardFooter className="p-4 pt-0">
-                        <ProductQuantitySelector product={product} />
-                      </CardFooter>
-                    </Card>
-                  );
-                })}
+                 {filtered.map((product) => {
+                   const price = getPrice(product, priceType);
+                   return !product.image_url || product.image_url === "/placeholder.svg" ? (
+                     // Simple text list for products without images
+                     <div key={product.id} className="p-4 bg-background border border-border rounded-xl hover:shadow-[--shadow-card] transition-shadow">
+                       <h3 className="font-medium text-primary">{product.name}</h3>
+                       <p className="text-sm text-muted-foreground mt-1">{product.category}</p>
+                       <p className="text-lg font-semibold text-foreground mt-2">{formatKsh(price)}</p>
+                       <div className="mt-3">
+                         <ProductQuantitySelector product={product} />
+                       </div>
+                     </div>
+                   ) : (
+                     // Image card for products with images
+                     <Card key={product.id} className="group h-full overflow-hidden transition-all duration-300 hover:shadow-[--shadow-card] hover:-translate-y-1 rounded-xl border-0 shadow-[--shadow-soft]">
+                       <CardHeader className="p-0">
+                         <div className="relative aspect-square overflow-hidden rounded-t-xl">
+                           <img
+                             src={product.image_url}
+                             alt={`${product.name} product image`}
+                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                             loading="lazy"
+                           />
+                         </div>
+                       </CardHeader>
+                       <CardContent className="p-4">
+                         <CardTitle className="text-base font-medium text-primary truncate">{product.name}</CardTitle>
+                         <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
+                         <p className="mt-3 text-lg font-semibold text-foreground">{formatKsh(price)}</p>
+                       </CardContent>
+                       <CardFooter className="p-4 pt-0">
+                         <ProductQuantitySelector product={product} />
+                       </CardFooter>
+                     </Card>
+                   );
+                 })}
               </div>
             )}
 
-            <div className="text-center space-y-4 pt-8">
-              <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 sm:p-6">
-                <h3 className="text-lg font-semibold mb-2">Free Delivery Available!</h3>
-                <p className="text-sm sm:text-base text-muted-foreground mb-4">
+            <div className="text-center space-y-6 pt-12">
+              <div className="bg-accent/30 border border-primary/10 rounded-xl p-6 sm:p-8 shadow-[--shadow-soft]">
+                <h3 className="text-xl font-medium text-primary mb-3">Free Delivery Available!</h3>
+                <p className="text-base sm:text-lg text-muted-foreground mb-6 leading-relaxed">
                   Add products to your cart and place your order via WhatsApp. 
-                  All orders use Tala shop prices with delivery to Machakos and Tala areas.
+                  Free delivery done within Machakos.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center items-center">
-                  <WhatsAppButton className="px-8 w-full sm:w-auto" />
-                  <CallButton className="px-8 w-full sm:w-auto" />
+                <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center">
+                  <WhatsAppButton className="px-10 py-3 w-full sm:w-auto text-base" />
+                  <CallButton className="px-10 py-3 w-full sm:w-auto text-base" />
                 </div>
               </div>
             </div>
