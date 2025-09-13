@@ -67,30 +67,15 @@ const Catalog = () => {
         <section id="catalogue" className="py-10 md:py-14">
           <div className="container mx-auto space-y-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div className="w-full md:max-w-md">
-                <Input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search products..."
-                  aria-label="Search products"
-                />
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-                <Link to="/order" className="order-1 sm:order-none">
-                  <Button className="w-full sm:w-auto">Place Order</Button>
-                </Link>
-                <div className="order-2 sm:order-none">
-                  <ShopPriceControls
-                    shop={shop}
-                    onShopChange={setShop}
-                    priceType={priceType}
-                    onPriceTypeChange={setPriceType}
-                  />
-                </div>
-              </div>
+              <ShopPriceControls
+                shop={shop}
+                onShopChange={setShop}
+                priceType={priceType}
+                onPriceTypeChange={setPriceType}
+              />
             </div>
 
-            <CategoryNav categories={categories} active={activeCategory} onChange={setActiveCategory} />
+            
             
             {loading ? (
               <div className="text-center py-8">Loading products...</div>
@@ -119,6 +104,7 @@ const Catalog = () => {
                             alt={`${product.name} product image`}
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                             loading="lazy"
+                            onLoad={(e) => e.currentTarget.classList.add('loaded')}
                           />
                         </div>
                       </CardHeader>

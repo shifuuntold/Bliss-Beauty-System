@@ -139,3 +139,22 @@ All colors MUST be HSL.
     display: none;
   }
 }
+
+/* Remove text cursor blinking everywhere except form inputs */
+* {
+  caret-color: transparent;
+}
+
+input, textarea, [contenteditable="true"] {
+  caret-color: auto;
+}
+
+/* Lazy loading images */
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+img[loading="lazy"].loaded {
+  opacity: 1;
+}

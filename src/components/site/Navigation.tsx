@@ -145,8 +145,8 @@ const Navigation = () => {
                 </Button>
 
                 {/* Shopping Cart */}
-                <Link to="/order" className="relative">
-                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 p-2">
+                <div className="relative">
+                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 p-2" onClick={() => window.location.href = '/cart'}>
                     <ShoppingBag className="h-5 w-5" />
                     {cartItemCount > 0 && (
                       <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
@@ -154,7 +154,7 @@ const Navigation = () => {
                       </span>
                     )}
                   </Button>
-                </Link>
+                </div>
               </div>
 
               {/* Mobile Menu Button */}
@@ -259,16 +259,14 @@ const Navigation = () => {
                 <Button variant="ghost" size="sm" className="p-2">
                   <Heart className="h-5 w-5" />
                 </Button>
-                <Link to="/order" onClick={() => setIsMenuOpen(false)}>
-                  <Button variant="ghost" size="sm" className="p-2 relative">
-                    <ShoppingBag className="h-5 w-5" />
-                    {cartItemCount > 0 && (
-                      <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                        {cartItemCount}
-                      </span>
-                    )}
-                  </Button>
-                </Link>
+                <Button variant="ghost" size="sm" className="p-2 relative" onClick={() => { setIsMenuOpen(false); window.location.href = '/cart'; }}>
+                  <ShoppingBag className="h-5 w-5" />
+                  {cartItemCount > 0 && (
+                    <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                      {cartItemCount}
+                    </span>
+                  )}
+                </Button>
               </div>
             </div>
 

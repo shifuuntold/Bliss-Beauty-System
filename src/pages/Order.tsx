@@ -68,35 +68,21 @@ const Order = () => {
         <section className="py-10 md:py-14">
           <div className="container mx-auto space-y-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div className="w-full md:max-w-md">
-                <Input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search products..."
-                  aria-label="Search products"
-                />
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-                <CartSheet />
-                <div className="flex items-center gap-2 order-3 sm:order-none">
-                  <span className="text-sm font-medium">Price Type:</span>
-                  <Select value={priceType} onValueChange={(v) => setPriceType(v as PriceType)}>
-                    <SelectTrigger className="w-32">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="retail">Retail</SelectItem>
-                      <SelectItem value="wholesale">Wholesale</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <Link to="/catalog" className="order-1 sm:order-none">
-                  <Button variant="outline" className="w-full sm:w-auto">Browse Catalog</Button>
-                </Link>
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-medium">Price Type:</span>
+                <Select value={priceType} onValueChange={(v) => setPriceType(v as PriceType)}>
+                  <SelectTrigger className="w-32">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="retail">Retail</SelectItem>
+                    <SelectItem value="wholesale">Wholesale</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 
-            <CategoryNav categories={categories} active={activeCategory} onChange={setActiveCategory} />
+            
             
             {loading ? (
               <div className="text-center py-8">Loading products...</div>
@@ -119,12 +105,13 @@ const Order = () => {
                      <Card key={product.id} className="group h-full overflow-hidden transition-all duration-300 hover:shadow-[--shadow-card] hover:-translate-y-1 rounded-xl border-0 shadow-[--shadow-soft]">
                        <CardHeader className="p-0">
                          <div className="relative aspect-square overflow-hidden rounded-t-xl">
-                           <img
-                             src={product.image_url}
-                             alt={`${product.name} product image`}
-                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-                             loading="lazy"
-                           />
+                            <img
+                              src={product.image_url}
+                              alt={`${product.name} product image`}
+                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                              loading="lazy"
+                              onLoad={(e) => e.currentTarget.classList.add('loaded')}
+                            />
                          </div>
                        </CardHeader>
                        <CardContent className="p-4">

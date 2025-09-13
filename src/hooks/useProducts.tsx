@@ -26,7 +26,7 @@ export interface ProductFormData {
   price_machakos_wholesale: number;
 }
 
-export const useProducts = () => {
+export const useProducts = (limit = 100) => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [deletedProducts, setDeletedProducts] = useState<Product[]>([]);
@@ -37,7 +37,8 @@ export const useProducts = () => {
         .from('products')
         .select('*')
         .eq('is_deleted', false)
-        .order('created_at', { ascending: false });
+        .order('created_at', { ascending: false })
+        .limit(limit);
 
       if (error) throw error;
       setProducts(data || []);

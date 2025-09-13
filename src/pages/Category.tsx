@@ -68,24 +68,13 @@ const Category = () => {
               </Link>
             </div>
 
-            <div className="flex flex-col gap-3 sm:gap-4 md:flex-row md:items-center md:justify-between">
-              <div className="w-full md:max-w-md">
-                <Input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={`Search ${category} products...`}
-                  aria-label="Search products"
-                />
-              </div>
-              <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 items-stretch sm:items-center">
-                <CartSheet priceType={priceType} />
-                <ShopPriceControls
-                  shop={shop}
-                  onShopChange={setShop}
-                  priceType={priceType}
-                  onPriceTypeChange={setPriceType}
-                />
-              </div>
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <ShopPriceControls
+                shop={shop}
+                onShopChange={setShop}
+                priceType={priceType}
+                onPriceTypeChange={setPriceType}
+              />
             </div>
 
             {loading ? (
@@ -102,6 +91,7 @@ const Category = () => {
                             alt={`${product.name} product image`}
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                             loading="lazy"
+                            onLoad={(e) => e.currentTarget.classList.add('loaded')}
                           />
                         </div>
                       )}
