@@ -34,6 +34,7 @@ const App = () => (
                   <Route path="/order" element={<Order />} />
                   <Route path="/category/:category" element={<Category />} />
                   <Route path="/auth" element={<Auth />} />
+                  <Route path="/admin" element={<Admin />} />
                   <Route path="/cart" element={<Cart />} />
                   <Route path="/forgot-password" element={<ForgotPassword />} />
                   {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
