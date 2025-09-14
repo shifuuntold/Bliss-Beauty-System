@@ -1,21 +1,16 @@
 import { Helmet } from "react-helmet-async";
 import { useMemo, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import Navigation from "@/components/site/Navigation";
-import ShopPriceControls, { PriceType, Shop } from "@/components/catalog/ShopPriceControls";
 import ProductQuantitySelector from "@/components/catalog/ProductQuantitySelector";
-import CartSheet from "@/components/catalog/CartSheet";
 import WhatsAppButton from "@/components/catalog/WhatsAppButton";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
 import { useProducts } from "@/hooks/useProducts";
+import { useShop } from "@/contexts/ShopContext";
 
 const Category = () => {
   const { category } = useParams<{ category: string }>();
   const { products, loading } = useProducts();
-  const [shop, setShop] = useState<Shop>("shop1");
-  const [priceType, setPriceType] = useState<PriceType>("retail");
+  const { getPrice, formatKsh } = useShop();
   const [query, setQuery] = useState("");
 
   const categoryProducts = useMemo(() => {
@@ -24,15 +19,6 @@ const Category = () => {
       (!query || p.name.toLowerCase().includes(query.toLowerCase()))
     );
   }, [products, category, query]);
-
-  // Orders use Tala prices (shop1) - keeping shop controls for display comparison
-  const getPrice = (product: any, shop: Shop, priceType: PriceType) => {
-    const shopKey = shop === "shop1" ? "tala" : "machakos";
-    return product[`price_${shopKey}_${priceType}`];
-  };
-
-  const ksh = new Intl.NumberFormat("en-KE", { style: "currency", currency: "KES" }).format;
-  const formatKsh = (amount: number) => ksh(amount).replace("KES", "Ksh");
 
   const capitalizedCategory = category?.charAt(0).toUpperCase() + category?.slice(1);
 
@@ -58,25 +44,6 @@ const Category = () => {
         
         <section className="py-10 md:py-14">
           <div className="container mx-auto space-y-6 px-4 sm:px-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
-              <Link to="/catalog">
-                <Button variant="outline" size="sm" className="w-full sm:w-auto">
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  <span className="hidden sm:inline">Back to Catalogue</span>
-                  <span className="sm:hidden">Back</span>
-                </Button>
-              </Link>
-            </div>
-
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <ShopPriceControls
-                shop={shop}
-                onShopChange={setShop}
-                priceType={priceType}
-                onPriceTypeChange={setPriceType}
-              />
-            </div>
-
             {loading ? (
               <div className="text-center py-10">Loading products...</div>
             ) : (
@@ -99,7 +66,7 @@ const Category = () => {
                         <div>
                           <h3 className="text-sm sm:text-base font-semibold truncate">{product.name}</h3>
                           <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
-                          <p className="mt-1 sm:mt-2 text-base sm:text-lg font-semibold">{formatKsh(getPrice(product, shop, priceType))}</p>
+                          <p className="mt-1 sm:mt-2 text-base sm:text-lg font-semibold">{formatKsh(getPrice(product))}</p>
                         </div>
                         <ProductQuantitySelector product={product} />
                       </div>

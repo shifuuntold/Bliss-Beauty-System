@@ -7,6 +7,8 @@ import { useProducts } from "@/hooks/useProducts";
 import { useCart } from "@/hooks/useCart";
 import { useState, useMemo } from "react";
 import { Menu, X, Search, User, Heart, ShoppingBag, ChevronDown } from "lucide-react";
+import { useShop } from "@/contexts/ShopContext";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,6 +21,7 @@ const Navigation = () => {
   const { isAdmin } = useAdmin();
   const { products } = useProducts();
   const { items } = useCart();
+  const { shop, priceType, setShop, setPriceType } = useShop();
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -30,11 +33,6 @@ const Navigation = () => {
   );
 
   const cartItemCount = items.reduce((sum, item) => sum + item.quantity, 0);
-
-  const shops = [
-    { name: "Tala Shop", path: "/catalog?shop=tala" },
-    { name: "Machakos Shop", path: "/catalog?shop=machakos" },
-  ];
 
   const isActive = (path: string) => {
     if (path === "/") return location.pathname === "/";
@@ -70,24 +68,37 @@ const Navigation = () => {
                 </div>
               </form>
 
-              {/* Shops Dropdown */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="text-white hover:bg-white/10 flex items-center gap-1">
-                    SHOPS
-                    <ChevronDown className="h-4 w-4" />
+              {/* Shop Selection */}
+              <div className="flex items-center gap-3">
+                <Select value={shop} onValueChange={(v) => setShop(v as any)}>
+                  <SelectTrigger className="w-40 bg-white/10 border-white/20 text-white">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="shop1">Bliss Tala</SelectItem>
+                    <SelectItem value="shop2">Bliss Machakos</SelectItem>
+                  </SelectContent>
+                </Select>
+                
+                <div className="flex rounded-md border border-white/20 p-1 bg-white/10">
+                  <Button
+                    variant={priceType === "retail" ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setPriceType("retail")}
+                    className="text-white hover:bg-white/20 data-[state=active]:bg-white data-[state=active]:text-black"
+                  >
+                    Retail
                   </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                  {shops.map((shop) => (
-                    <DropdownMenuItem key={shop.name} asChild>
-                      <Link to={shop.path} className="w-full">
-                        {shop.name}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+                  <Button
+                    variant={priceType === "wholesale" ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setPriceType("wholesale")}
+                    className="text-white hover:bg-white/20 data-[state=active]:bg-white data-[state=active]:text-black"
+                  >
+                    Wholesale
+                  </Button>
+                </div>
+              </div>
             </div>
 
             {/* Center - Logo */}

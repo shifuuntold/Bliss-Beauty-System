@@ -1,21 +1,17 @@
 import { Helmet } from "react-helmet-async";
 import { useMemo, useState } from "react";
 import Navigation from "@/components/site/Navigation";
-import Hero from "@/components/site/Hero";
-import CategoryNav from "@/components/catalog/CategoryNav";
 import { Link } from "react-router-dom";
-import ShopPriceControls, { PriceType, Shop } from "@/components/catalog/ShopPriceControls";
 import WhatsAppButton from "@/components/catalog/WhatsAppButton";
 import CallButton from "@/components/catalog/CallButton";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useProducts } from "@/hooks/useProducts";
+import { useShop } from "@/contexts/ShopContext";
 
 const Catalog = () => {
   const { products, loading } = useProducts();
-  const [shop, setShop] = useState<Shop>("shop1");
-  const [priceType, setPriceType] = useState<PriceType>("retail");
+  const { getPrice, formatKsh } = useShop();
   const [activeCategory, setActiveCategory] = useState<string | "all">("all");
   const [query, setQuery] = useState("");
 
@@ -26,15 +22,6 @@ const Catalog = () => {
     const matchQuery = !query || p.name.toLowerCase().includes(query.toLowerCase());
     return matchCat && matchQuery;
   });
-
-  // Convert database product to display format
-  const getPrice = (product: any, shop: Shop, priceType: PriceType) => {
-    const shopKey = shop === "shop1" ? "tala" : "machakos";
-    return product[`price_${shopKey}_${priceType}`];
-  };
-
-  const ksh = new Intl.NumberFormat("en-KE", { style: "currency", currency: "KES" }).format;
-  const formatKsh = (amount: number) => ksh(amount).replace("KES", "Ksh");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -66,23 +53,12 @@ const Catalog = () => {
 
         <section id="catalogue" className="py-10 md:py-14">
           <div className="container mx-auto space-y-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <ShopPriceControls
-                shop={shop}
-                onShopChange={setShop}
-                priceType={priceType}
-                onPriceTypeChange={setPriceType}
-              />
-            </div>
-
-            
-            
             {loading ? (
               <div className="text-center py-8">Loading products...</div>
             ) : (
               <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {filtered.map((product) => {
-                  const price = getPrice(product, shop, priceType);
+                  const price = getPrice(product);
                   
                   // If no image, render as simple text item
                   if (!product.image_url || product.image_url === "/placeholder.svg") {
