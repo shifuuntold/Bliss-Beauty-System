@@ -6,6 +6,7 @@ export interface Product {
   id: string;
   name: string;
   category: string;
+  subcategory?: string;
   image_url: string | null;
   price_tala_retail: number;
   price_tala_wholesale: number;
@@ -19,7 +20,8 @@ export interface Product {
 export interface ProductFormData {
   name: string;
   category: string;
-  image_url: string;
+  subcategory?: string;
+  image_url?: string;
   price_tala_retail: number;
   price_tala_wholesale: number;
   price_machakos_retail: number;

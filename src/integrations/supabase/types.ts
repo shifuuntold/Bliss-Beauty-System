@@ -53,6 +53,7 @@ export type Database = {
           price_machakos_wholesale: number
           price_tala_retail: number
           price_tala_wholesale: number
+          subcategory: string | null
           updated_at: string
         }
         Insert: {
@@ -66,6 +67,7 @@ export type Database = {
           price_machakos_wholesale?: number
           price_tala_retail?: number
           price_tala_wholesale?: number
+          subcategory?: string | null
           updated_at?: string
         }
         Update: {
@@ -79,6 +81,7 @@ export type Database = {
           price_machakos_wholesale?: number
           price_tala_retail?: number
           price_tala_wholesale?: number
+          subcategory?: string | null
           updated_at?: string
         }
         Relationships: []

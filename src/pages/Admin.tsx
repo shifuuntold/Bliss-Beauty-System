@@ -8,6 +8,7 @@ import Header from "@/components/site/Header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -37,6 +38,8 @@ const Admin = () => {
   const [adminEmail, setAdminEmail] = useState("");
   const [whatsappMachakos, setWhatsappMachakos] = useState("");
   const [whatsappTala, setWhatsappTala] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedSubcategory, setSelectedSubcategory] = useState("");
 
   useEffect(() => {
     if (!adminLoading && !isAdmin) {
@@ -92,9 +95,10 @@ const Admin = () => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
 
-    const productData = {
+                const productData = {
       name: String(form.get("name") || ""),
       category: String(form.get("category") || ""),
+      subcategory: String(form.get("subcategory") || ""),
       image_url: String(form.get("image_url") || ""),
       price_tala_retail: Number(form.get("price_tala_retail") || 0),
       price_tala_wholesale: Number(form.get("price_tala_wholesale") || 0),
@@ -109,6 +113,8 @@ const Admin = () => {
       } else {
         await addProduct(productData);
         setAddDialogOpen(false);
+        setSelectedCategory("");
+        setSelectedSubcategory("");
       }
     } catch (error) {
       // Error handling is done in the hook
@@ -137,7 +143,13 @@ const Admin = () => {
       <main className="container mx-auto py-6 space-y-6">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Admin Dashboard</h1>
-          <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
+          <Dialog open={addDialogOpen} onOpenChange={(open) => {
+            setAddDialogOpen(open);
+            if (!open) {
+              setSelectedCategory("");
+              setSelectedSubcategory("");
+            }
+          }}>
             <DialogTrigger asChild>
               <Button><Plus className="w-4 h-4 mr-2" />Add Product</Button>
             </DialogTrigger>
@@ -146,14 +158,82 @@ const Admin = () => {
                 <DialogTitle>Add New Product</DialogTitle>
               </DialogHeader>
               <form onSubmit={(e) => handleSubmit(e, false)} className="grid gap-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-4">
                   <div>
                     <Label htmlFor="name">Product Name</Label>
                     <Input id="name" name="name" required />
                   </div>
-                  <div>
-                    <Label htmlFor="category">Category</Label>
-                    <Input id="category" name="category" required />
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="category">Category</Label>
+                      <Select name="category" value={selectedCategory} onValueChange={setSelectedCategory}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select category" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="makeup">Makeup</SelectItem>
+                          <SelectItem value="skincare">Skincare</SelectItem>
+                          <SelectItem value="hair">Hair Care</SelectItem>
+                          <SelectItem value="fragrances">Fragrances</SelectItem>
+                          <SelectItem value="accessories">Accessories</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <Input type="hidden" name="category" value={selectedCategory} />
+                    </div>
+                    <div>
+                      <Label htmlFor="subcategory">Subcategory</Label>
+                      <Select name="subcategory" value={selectedSubcategory} onValueChange={setSelectedSubcategory}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select subcategory" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {selectedCategory === "makeup" && (
+                            <>
+                              <SelectItem value="lipstick">Lipstick</SelectItem>
+                              <SelectItem value="foundation">Foundation</SelectItem>
+                              <SelectItem value="eyeshadow">Eyeshadow</SelectItem>
+                              <SelectItem value="mascara">Mascara</SelectItem>
+                              <SelectItem value="blush">Blush</SelectItem>
+                            </>
+                          )}
+                          {selectedCategory === "skincare" && (
+                            <>
+                              <SelectItem value="cleanser">Cleanser</SelectItem>
+                              <SelectItem value="moisturizer">Moisturizer</SelectItem>
+                              <SelectItem value="serum">Serum</SelectItem>
+                              <SelectItem value="toner">Toner</SelectItem>
+                              <SelectItem value="sunscreen">Sunscreen</SelectItem>
+                            </>
+                          )}
+                          {selectedCategory === "hair" && (
+                            <>
+                              <SelectItem value="shampoo">Shampoo</SelectItem>
+                              <SelectItem value="conditioner">Conditioner</SelectItem>
+                              <SelectItem value="styling">Styling Products</SelectItem>
+                              <SelectItem value="treatment">Hair Treatment</SelectItem>
+                              <SelectItem value="extensions">Extensions & Weaves</SelectItem>
+                            </>
+                          )}
+                          {selectedCategory === "fragrances" && (
+                            <>
+                              <SelectItem value="perfume">Perfume</SelectItem>
+                              <SelectItem value="cologne">Cologne</SelectItem>
+                              <SelectItem value="body-spray">Body Spray</SelectItem>
+                              <SelectItem value="essential-oils">Essential Oils</SelectItem>
+                            </>
+                          )}
+                          {selectedCategory === "accessories" && (
+                            <>
+                              <SelectItem value="brushes">Makeup Brushes</SelectItem>
+                              <SelectItem value="tools">Beauty Tools</SelectItem>
+                              <SelectItem value="bags">Cosmetic Bags</SelectItem>
+                              <SelectItem value="mirrors">Mirrors</SelectItem>
+                            </>
+                          )}
+                        </SelectContent>
+                      </Select>
+                      <Input type="hidden" name="subcategory" value={selectedSubcategory} />
+                    </div>
                   </div>
                 </div>
                 <div>
@@ -207,14 +287,17 @@ const Admin = () => {
                             className="w-16 h-16 object-cover rounded"
                           />
                         )}
-                        <div>
-                          <h3 className="font-semibold">{product.name}</h3>
-                          <Badge variant="secondary">{product.category}</Badge>
-                          <div className="text-sm text-muted-foreground mt-1">
-                            Tala: {kes.format(product.price_tala_retail)} / {kes.format(product.price_tala_wholesale)} | 
-                            Machakos: {kes.format(product.price_machakos_retail)} / {kes.format(product.price_machakos_wholesale)}
+                          <div>
+                            <h3 className="font-semibold">{product.name}</h3>
+                            <div className="flex gap-2 mb-1">
+                              <Badge variant="secondary">{product.category}</Badge>
+                              {product.subcategory && <Badge variant="outline">{product.subcategory}</Badge>}
+                            </div>
+                            <div className="text-sm text-muted-foreground mt-1">
+                              Tala: {kes.format(product.price_tala_retail)} / {kes.format(product.price_tala_wholesale)} | 
+                              Machakos: {kes.format(product.price_machakos_retail)} / {kes.format(product.price_machakos_wholesale)}
+                            </div>
                           </div>
-                        </div>
                       </div>
                       <div className="flex gap-2">
                         <Button 
@@ -255,7 +338,10 @@ const Admin = () => {
                         )}
                         <div>
                           <h3 className="font-semibold line-through">{product.name}</h3>
-                          <Badge variant="outline">{product.category}</Badge>
+                          <div className="flex gap-2">
+                            <Badge variant="outline">{product.category}</Badge>
+                            {product.subcategory && <Badge variant="outline">{product.subcategory}</Badge>}
+                          </div>
                         </div>
                       </div>
                       <div className="flex gap-2">
@@ -340,14 +426,60 @@ const Admin = () => {
                 <DialogTitle>Edit Product</DialogTitle>
               </DialogHeader>
               <form onSubmit={(e) => handleSubmit(e, true)} className="grid gap-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-4">
                   <div>
                     <Label htmlFor="edit-name">Product Name</Label>
                     <Input id="edit-name" name="name" defaultValue={editingProduct.name} required />
                   </div>
-                  <div>
-                    <Label htmlFor="edit-category">Category</Label>
-                    <Input id="edit-category" name="category" defaultValue={editingProduct.category} required />
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="edit-category">Category</Label>
+                      <Select name="category" defaultValue={editingProduct.category}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select category" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="makeup">Makeup</SelectItem>
+                          <SelectItem value="skincare">Skincare</SelectItem>
+                          <SelectItem value="hair">Hair Care</SelectItem>
+                          <SelectItem value="fragrances">Fragrances</SelectItem>
+                          <SelectItem value="accessories">Accessories</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label htmlFor="edit-subcategory">Subcategory</Label>
+                      <Select name="subcategory" defaultValue={editingProduct.subcategory || ""}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select subcategory" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="lipstick">Lipstick</SelectItem>
+                          <SelectItem value="foundation">Foundation</SelectItem>
+                          <SelectItem value="eyeshadow">Eyeshadow</SelectItem>
+                          <SelectItem value="mascara">Mascara</SelectItem>
+                          <SelectItem value="blush">Blush</SelectItem>
+                          <SelectItem value="cleanser">Cleanser</SelectItem>
+                          <SelectItem value="moisturizer">Moisturizer</SelectItem>
+                          <SelectItem value="serum">Serum</SelectItem>
+                          <SelectItem value="toner">Toner</SelectItem>
+                          <SelectItem value="sunscreen">Sunscreen</SelectItem>
+                          <SelectItem value="shampoo">Shampoo</SelectItem>
+                          <SelectItem value="conditioner">Conditioner</SelectItem>
+                          <SelectItem value="styling">Styling Products</SelectItem>
+                          <SelectItem value="treatment">Hair Treatment</SelectItem>
+                          <SelectItem value="extensions">Extensions & Weaves</SelectItem>
+                          <SelectItem value="perfume">Perfume</SelectItem>
+                          <SelectItem value="cologne">Cologne</SelectItem>
+                          <SelectItem value="body-spray">Body Spray</SelectItem>
+                          <SelectItem value="essential-oils">Essential Oils</SelectItem>
+                          <SelectItem value="brushes">Makeup Brushes</SelectItem>
+                          <SelectItem value="tools">Beauty Tools</SelectItem>
+                          <SelectItem value="bags">Cosmetic Bags</SelectItem>
+                          <SelectItem value="mirrors">Mirrors</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
                 </div>
                 <div>

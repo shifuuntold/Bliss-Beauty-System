@@ -5,6 +5,7 @@ export interface Product {
   id: string;
   name: string;
   category: string;
+  subcategory?: string;
   image: string;
   prices: {
     shop1: { retail: number; wholesale: number };
@@ -32,7 +33,15 @@ const ProductCard = ({ product, shop, priceType, onRemove }: ProductCardProps) =
     return (
       <div className="p-4 bg-background border border-border rounded-lg hover:shadow-[--shadow-card] transition-shadow">
         <h3 className="font-medium text-foreground">{product.name}</h3>
-        <p className="text-sm text-muted-foreground mt-1">{product.category}</p>
+        <div className="flex flex-wrap gap-1 mt-1">
+          <p className="text-sm text-muted-foreground">{product.category}</p>
+          {product.subcategory && (
+            <>
+              <span className="text-sm text-muted-foreground">•</span>
+              <p className="text-sm text-muted-foreground">{product.subcategory}</p>
+            </>
+          )}
+        </div>
         <p className="text-lg font-semibold text-primary mt-2">{kes.format(price)}</p>
         {onRemove && (
           <Button variant="outline" size="sm" className="mt-3" onClick={() => onRemove(product.id)} aria-label={`Remove ${product.name}`}>
@@ -57,7 +66,15 @@ const ProductCard = ({ product, shop, priceType, onRemove }: ProductCardProps) =
       </CardHeader>
       <CardContent className="p-4">
         <CardTitle className="text-base font-medium text-primary truncate">{product.name}</CardTitle>
-        <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
+        <div className="flex flex-wrap gap-1 mt-1">
+          <p className="text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
+          {product.subcategory && (
+            <>
+              <span className="text-xs text-muted-foreground">•</span>
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">{product.subcategory}</p>
+            </>
+          )}
+        </div>
         <p className="mt-3 text-lg font-semibold text-foreground">{kes.format(price)}</p>
       </CardContent>
       {onRemove && (
