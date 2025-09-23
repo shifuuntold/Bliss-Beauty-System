@@ -1,7 +1,8 @@
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import Navigation from "@/components/site/Navigation";
+import CallButton from "@/components/catalog/CallButton";
+import WhatsAppButton from "@/components/catalog/WhatsAppButton";
 
 const LandingPage = () => {
   return (
@@ -12,10 +13,74 @@ const LandingPage = () => {
         <link rel="canonical" href="/" />
       </Helmet>
 
-      <Navigation />
+      {/* Categories Navigation Bar Only */}
+      <div className="fixed top-0 left-0 right-0 z-50">
+        <div style={{ backgroundColor: "#E0E0E0" }} className="border-b border-gray-300">
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="flex items-center h-12 overflow-x-auto scrollbar-hide">
+              <div className="flex items-center gap-8 min-w-max">
+                <Link
+                  to="/catalog"
+                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
+                >
+                  MAKEUP
+                </Link>
+                <Link
+                  to="/catalog"
+                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
+                >
+                  SKINCARE
+                </Link>
+                <Link
+                  to="/catalog"
+                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
+                >
+                  HAIR
+                </Link>
+                <Link
+                  to="/catalog"
+                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
+                >
+                  FRAGRANCES
+                </Link>
+                <Link
+                  to="/catalog"
+                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
+                >
+                  NAIL CARE
+                </Link>
+                <Link
+                  to="/catalog"
+                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
+                >
+                  BATH & BODY
+                </Link>
+                <Link
+                  to="/catalog"
+                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
+                >
+                  ACCESSORIES
+                </Link>
+                <Link
+                  to="/catalog"
+                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
+                >
+                  MEN'S GROOMING
+                </Link>
+                <Link
+                  to="/catalog"
+                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
+                >
+                  OFFERS
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       
       {/* Hero Section */}
-      <main className="pt-16">
+      <main className="pt-12">
         <section className="pt-32 pb-12 bg-gradient-to-b from-accent/20 to-background">
         <div className="w-full max-w-7xl mx-auto">
           {/* Minimal brand text */}
@@ -175,12 +240,15 @@ const LandingPage = () => {
                 <h4 className="text-lg font-medium text-primary mb-4">Get In Touch</h4>
                 <p className="text-muted-foreground mb-4">Contact us for orders and inquiries</p>
                 <div className="flex flex-col gap-3">
-                  <Button variant="outline" size="sm" className="justify-center lg:justify-start">
-                    📞 Call Us
-                  </Button>
-                  <Button variant="outline" size="sm" className="justify-center lg:justify-start">
-                    💬 WhatsApp
-                  </Button>
+                  <CallButton 
+                    location="tala" 
+                    variant="outline" 
+                    size="sm" 
+                    className="justify-center lg:justify-start"
+                  />
+                  <WhatsAppButton 
+                    className="justify-center lg:justify-start"
+                  />
                 </div>
               </div>
             </div>

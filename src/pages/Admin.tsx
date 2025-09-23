@@ -40,6 +40,8 @@ const Admin = () => {
   const [whatsappTala, setWhatsappTala] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedSubcategory, setSelectedSubcategory] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filteredProducts, setFilteredProducts] = useState(products);
 
   useEffect(() => {
     if (!adminLoading && !isAdmin) {
@@ -53,6 +55,20 @@ const Admin = () => {
       loadSettings();
     }
   }, [isAdmin]);
+
+  // Filter products based on search query
+  useEffect(() => {
+    if (!searchQuery.trim()) {
+      setFilteredProducts(products);
+    } else {
+      const filtered = products.filter(product =>
+        product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (product.subcategory && product.subcategory.toLowerCase().includes(searchQuery.toLowerCase()))
+      );
+      setFilteredProducts(filtered);
+    }
+  }, [products, searchQuery]);
 
   const loadSettings = async () => {
     try {
@@ -173,9 +189,13 @@ const Admin = () => {
                         <SelectContent>
                           <SelectItem value="makeup">Makeup</SelectItem>
                           <SelectItem value="skincare">Skincare</SelectItem>
-                          <SelectItem value="hair">Hair Care</SelectItem>
+                          <SelectItem value="hair">Hair</SelectItem>
                           <SelectItem value="fragrances">Fragrances</SelectItem>
+                          <SelectItem value="nail-care">Nail Care</SelectItem>
+                          <SelectItem value="bath-body">Bath & Body</SelectItem>
                           <SelectItem value="accessories">Accessories</SelectItem>
+                          <SelectItem value="mens-grooming">Men's Grooming</SelectItem>
+                          <SelectItem value="offers">Offers / New Arrivals</SelectItem>
                         </SelectContent>
                       </Select>
                       <Input type="hidden" name="category" value={selectedCategory} />
@@ -189,45 +209,127 @@ const Admin = () => {
                         <SelectContent>
                           {selectedCategory === "makeup" && (
                             <>
-                              <SelectItem value="lipstick">Lipstick</SelectItem>
                               <SelectItem value="foundation">Foundation</SelectItem>
-                              <SelectItem value="eyeshadow">Eyeshadow</SelectItem>
-                              <SelectItem value="mascara">Mascara</SelectItem>
+                              <SelectItem value="concealer">Concealer</SelectItem>
+                              <SelectItem value="powder">Powder</SelectItem>
                               <SelectItem value="blush">Blush</SelectItem>
+                              <SelectItem value="highlighter">Highlighter</SelectItem>
+                              <SelectItem value="eyeshadow">Eyeshadow</SelectItem>
+                              <SelectItem value="eyeliner">Eyeliner</SelectItem>
+                              <SelectItem value="mascara">Mascara</SelectItem>
+                              <SelectItem value="lashes">Lashes</SelectItem>
+                              <SelectItem value="brows">Brows</SelectItem>
+                              <SelectItem value="lipstick">Lipstick</SelectItem>
+                              <SelectItem value="lip-gloss">Lip Gloss</SelectItem>
+                              <SelectItem value="lip-liner">Lip Liner</SelectItem>
+                              <SelectItem value="lip-balm">Lip Balm</SelectItem>
+                              <SelectItem value="brushes">Brushes</SelectItem>
+                              <SelectItem value="sponges">Sponges</SelectItem>
+                              <SelectItem value="applicators">Applicators</SelectItem>
                             </>
                           )}
                           {selectedCategory === "skincare" && (
                             <>
-                              <SelectItem value="cleanser">Cleanser</SelectItem>
-                              <SelectItem value="moisturizer">Moisturizer</SelectItem>
-                              <SelectItem value="serum">Serum</SelectItem>
-                              <SelectItem value="toner">Toner</SelectItem>
+                              <SelectItem value="face-wash">Face Wash</SelectItem>
+                              <SelectItem value="makeup-removers">Makeup Removers</SelectItem>
+                              <SelectItem value="toners">Toners</SelectItem>
+                              <SelectItem value="day-cream">Day Cream</SelectItem>
+                              <SelectItem value="night-cream">Night Cream</SelectItem>
+                              <SelectItem value="lotions">Lotions</SelectItem>
+                              <SelectItem value="serums">Serums</SelectItem>
+                              <SelectItem value="oils">Oils</SelectItem>
+                              <SelectItem value="masks">Masks</SelectItem>
+                              <SelectItem value="exfoliators">Exfoliators</SelectItem>
                               <SelectItem value="sunscreen">Sunscreen</SelectItem>
+                              <SelectItem value="after-sun-care">After Sun Care</SelectItem>
                             </>
                           )}
                           {selectedCategory === "hair" && (
                             <>
-                              <SelectItem value="shampoo">Shampoo</SelectItem>
-                              <SelectItem value="conditioner">Conditioner</SelectItem>
-                              <SelectItem value="styling">Styling Products</SelectItem>
-                              <SelectItem value="treatment">Hair Treatment</SelectItem>
-                              <SelectItem value="extensions">Extensions & Weaves</SelectItem>
+                              <SelectItem value="lace-front">Lace Front</SelectItem>
+                              <SelectItem value="full-lace">Full Lace</SelectItem>
+                              <SelectItem value="u-part">U-Part</SelectItem>
+                              <SelectItem value="synthetic">Synthetic</SelectItem>
+                              <SelectItem value="straight">Straight</SelectItem>
+                              <SelectItem value="curly">Curly</SelectItem>
+                              <SelectItem value="wavy">Wavy</SelectItem>
+                              <SelectItem value="afro-textured">Afro-textured</SelectItem>
+                              <SelectItem value="avvis">Avvis</SelectItem>
+                              <SelectItem value="jibambe">Jibambe</SelectItem>
+                              <SelectItem value="abuja">Abuja</SelectItem>
+                              <SelectItem value="pamoja">Pamoja</SelectItem>
+                              <SelectItem value="makeba">Makeba</SelectItem>
+                              <SelectItem value="ponytails">Ponytails</SelectItem>
+                              <SelectItem value="clip-ins">Clip-ins</SelectItem>
+                              <SelectItem value="toppers">Toppers</SelectItem>
+                              <SelectItem value="clips">Clips</SelectItem>
+                              <SelectItem value="bands">Bands</SelectItem>
+                              <SelectItem value="bonnets">Bonnets</SelectItem>
                             </>
                           )}
                           {selectedCategory === "fragrances" && (
                             <>
-                              <SelectItem value="perfume">Perfume</SelectItem>
-                              <SelectItem value="cologne">Cologne</SelectItem>
-                              <SelectItem value="body-spray">Body Spray</SelectItem>
-                              <SelectItem value="essential-oils">Essential Oils</SelectItem>
+                              <SelectItem value="womens-perfume">Women's Perfume</SelectItem>
+                              <SelectItem value="mens-cologne">Men's Cologne</SelectItem>
+                              <SelectItem value="unisex-scents">Unisex Scents</SelectItem>
+                              <SelectItem value="body-mists-sprays">Body Mists & Sprays</SelectItem>
+                            </>
+                          )}
+                          {selectedCategory === "nail-care" && (
+                            <>
+                              <SelectItem value="gel">Gel</SelectItem>
+                              <SelectItem value="matte">Matte</SelectItem>
+                              <SelectItem value="glossy">Glossy</SelectItem>
+                              <SelectItem value="glitter">Glitter</SelectItem>
+                              <SelectItem value="acrylics">Acrylics</SelectItem>
+                              <SelectItem value="press-ons">Press-ons</SelectItem>
+                              <SelectItem value="tips">Tips</SelectItem>
+                              <SelectItem value="files">Files</SelectItem>
+                              <SelectItem value="buffers">Buffers</SelectItem>
+                              <SelectItem value="uv-lamps">UV Lamps</SelectItem>
+                              <SelectItem value="kits">Kits</SelectItem>
+                              <SelectItem value="cuticle-oil">Cuticle Oil</SelectItem>
+                              <SelectItem value="strengtheners">Strengtheners</SelectItem>
+                              <SelectItem value="removers">Removers</SelectItem>
+                            </>
+                          )}
+                          {selectedCategory === "bath-body" && (
+                            <>
+                              <SelectItem value="body-wash">Body Wash & Soaps</SelectItem>
+                              <SelectItem value="body-lotions">Lotions & Creams</SelectItem>
+                              <SelectItem value="scrubs">Scrubs & Exfoliators</SelectItem>
+                              <SelectItem value="deodorants">Deodorants & Body Sprays</SelectItem>
                             </>
                           )}
                           {selectedCategory === "accessories" && (
                             <>
-                              <SelectItem value="brushes">Makeup Brushes</SelectItem>
-                              <SelectItem value="tools">Beauty Tools</SelectItem>
-                              <SelectItem value="bags">Cosmetic Bags</SelectItem>
                               <SelectItem value="mirrors">Mirrors</SelectItem>
+                              <SelectItem value="tweezers">Tweezers</SelectItem>
+                              <SelectItem value="eyelash-curlers">Eyelash Curlers</SelectItem>
+                              <SelectItem value="hair-clips">Hair Clips</SelectItem>
+                              <SelectItem value="hair-bands">Hair Bands</SelectItem>
+                              <SelectItem value="scarves">Scarves</SelectItem>
+                              <SelectItem value="cosmetic-bags">Cosmetic Bags & Organizers</SelectItem>
+                            </>
+                          )}
+                          {selectedCategory === "mens-grooming" && (
+                            <>
+                              <SelectItem value="beard-oils">Beard Oils</SelectItem>
+                              <SelectItem value="beard-balms">Beard Balms</SelectItem>
+                              <SelectItem value="beard-kits">Beard Kits</SelectItem>
+                              <SelectItem value="razors">Razors</SelectItem>
+                              <SelectItem value="shaving-creams">Shaving Creams</SelectItem>
+                              <SelectItem value="aftershave">Aftershave</SelectItem>
+                              <SelectItem value="hair-gels">Hair Gels</SelectItem>
+                              <SelectItem value="hair-sprays">Hair Sprays</SelectItem>
+                              <SelectItem value="hair-food">Hair Food</SelectItem>
+                            </>
+                          )}
+                          {selectedCategory === "offers" && (
+                            <>
+                              <SelectItem value="special-deals">Special Deals</SelectItem>
+                              <SelectItem value="clearance">Clearance</SelectItem>
+                              <SelectItem value="newly-stocked">Newly Stocked</SelectItem>
                             </>
                           )}
                         </SelectContent>
@@ -269,9 +371,80 @@ const Admin = () => {
         <Tabs defaultValue="products" className="space-y-4">
           <TabsList>
             <TabsTrigger value="products">Products ({products.length})</TabsTrigger>
+            <TabsTrigger value="search">Search</TabsTrigger>
             <TabsTrigger value="trash">Trash ({deletedProducts.length})</TabsTrigger>
             <TabsTrigger value="settings">Settings</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="search" className="space-y-4">
+            <div className="mb-4">
+              <div className="relative">
+                <Input
+                  type="text"
+                  placeholder="Search products by name, category, or subcategory..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10"
+                />
+                <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
+                  <svg className="h-4 w-4 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div className="grid gap-4">
+              {filteredProducts.map((product) => (
+                <Card key={product.id}>
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        {product.image_url && (
+                          <img 
+                            src={product.image_url} 
+                            alt={product.name}
+                            className="w-16 h-16 object-cover rounded"
+                          />
+                        )}
+                          <div>
+                            <h3 className="font-semibold">{product.name}</h3>
+                            <div className="flex gap-2 mb-1">
+                              <Badge variant="secondary">{product.category}</Badge>
+                              {product.subcategory && <Badge variant="outline">{product.subcategory}</Badge>}
+                            </div>
+                            <div className="text-sm text-muted-foreground mt-1">
+                              Tala: {kes.format(product.price_tala_retail)} / {kes.format(product.price_tala_wholesale)} | 
+                              Machakos: {kes.format(product.price_machakos_retail)} / {kes.format(product.price_machakos_wholesale)}
+                            </div>
+                          </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => setEditingProduct(product)}
+                        >
+                          <Edit className="w-4 h-4" />
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => deleteProduct(product.id)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+              {filteredProducts.length === 0 && searchQuery && (
+                <div className="text-center py-8 text-muted-foreground">
+                  No products found matching "{searchQuery}"
+                </div>
+              )}
+            </div>
+          </TabsContent>
 
           <TabsContent value="products" className="space-y-4">
             <div className="grid gap-4">
