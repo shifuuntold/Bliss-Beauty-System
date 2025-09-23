@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useMemo, useState } from "react";
-import Navigation from "@/components/site/Navigation";
+import CategoryNavigation from "@/components/site/CategoryNavigation";
 import { Link } from "react-router-dom";
 import WhatsAppButton from "@/components/catalog/WhatsAppButton";
 import CallButton from "@/components/catalog/CallButton";
@@ -40,9 +40,9 @@ const Catalog = () => {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <Navigation />
+      <CategoryNavigation />
       <main>
-        <section className="pt-32 pb-12 bg-gradient-to-b from-accent/20 to-background">
+        <section className="pt-16 pb-12 bg-gradient-to-b from-accent/20 to-background">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="text-center space-y-4">
               <h1 className="text-4xl sm:text-5xl font-light text-primary">Product Catalog</h1>

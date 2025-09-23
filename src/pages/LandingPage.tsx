@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import CallButton from "@/components/catalog/CallButton";
 import WhatsAppButton from "@/components/catalog/WhatsAppButton";
+import CategoryNavigation from "@/components/site/CategoryNavigation";
 
 const LandingPage = () => {
   return (
@@ -14,70 +15,7 @@ const LandingPage = () => {
       </Helmet>
 
       {/* Categories Navigation Bar Only */}
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <div style={{ backgroundColor: "#E0E0E0" }} className="border-b border-gray-300">
-          <div className="container mx-auto px-4 sm:px-6">
-            <div className="flex items-center h-12 overflow-x-auto scrollbar-hide">
-              <div className="flex items-center gap-8 min-w-max">
-                <Link
-                  to="/catalog"
-                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
-                >
-                  MAKEUP
-                </Link>
-                <Link
-                  to="/catalog"
-                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
-                >
-                  SKINCARE
-                </Link>
-                <Link
-                  to="/catalog"
-                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
-                >
-                  HAIR
-                </Link>
-                <Link
-                  to="/catalog"
-                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
-                >
-                  FRAGRANCES
-                </Link>
-                <Link
-                  to="/catalog"
-                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
-                >
-                  NAIL CARE
-                </Link>
-                <Link
-                  to="/catalog"
-                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
-                >
-                  BATH & BODY
-                </Link>
-                <Link
-                  to="/catalog"
-                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
-                >
-                  ACCESSORIES
-                </Link>
-                <Link
-                  to="/catalog"
-                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
-                >
-                  MEN'S GROOMING
-                </Link>
-                <Link
-                  to="/catalog"
-                  className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600"
-                >
-                  OFFERS
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <CategoryNavigation className="fixed top-0 left-0 right-0 z-50" />
       
       {/* Hero Section */}
       <main className="pt-12">

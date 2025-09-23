@@ -48,6 +48,7 @@ export type Database = {
           id: string
           image_url: string | null
           is_deleted: boolean
+          is_out_of_stock: boolean
           name: string
           price_machakos_retail: number
           price_machakos_wholesale: number
@@ -62,6 +63,7 @@ export type Database = {
           id?: string
           image_url?: string | null
           is_deleted?: boolean
+          is_out_of_stock?: boolean
           name: string
           price_machakos_retail?: number
           price_machakos_wholesale?: number
@@ -76,6 +78,7 @@ export type Database = {
           id?: string
           image_url?: string | null
           is_deleted?: boolean
+          is_out_of_stock?: boolean
           name?: string
           price_machakos_retail?: number
           price_machakos_wholesale?: number

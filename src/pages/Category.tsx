@@ -1,9 +1,10 @@
 import { Helmet } from "react-helmet-async";
 import { useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
-import Navigation from "@/components/site/Navigation";
+import CategoryNavigation from "@/components/site/CategoryNavigation";
 import ProductQuantitySelector from "@/components/catalog/ProductQuantitySelector";
 import WhatsAppButton from "@/components/catalog/WhatsAppButton";
+import { Button } from "@/components/ui/button";
 import { useProducts } from "@/hooks/useProducts";
 import { useShop } from "@/contexts/ShopContext";
 
@@ -30,14 +31,17 @@ const Category = () => {
         <link rel="canonical" href={`/category/${category}`} />
       </Helmet>
 
-      <Navigation />
+      <CategoryNavigation />
       
       <main>
-        <section className="pt-32 pb-12 bg-gradient-to-b from-accent/20 to-background">
+        <section className="pt-16 pb-12 bg-gradient-to-b from-accent/20 to-background">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="text-center space-y-4">
               <h1 className="text-4xl sm:text-5xl font-light text-primary capitalize">{category} Products</h1>
               <p className="text-lg text-muted-foreground">Browse our {category} collection</p>
+              <Button variant="outline" asChild className="mt-4">
+                <a href="/catalog">View All Products</a>
+              </Button>
             </div>
           </div>
         </section>

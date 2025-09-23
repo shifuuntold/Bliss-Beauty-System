@@ -13,6 +13,7 @@ export interface Product {
   price_machakos_retail: number;
   price_machakos_wholesale: number;
   is_deleted: boolean;
+  is_out_of_stock?: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -26,6 +27,7 @@ export interface ProductFormData {
   price_tala_wholesale: number;
   price_machakos_retail: number;
   price_machakos_wholesale: number;
+  is_out_of_stock?: boolean;
 }
 
 export const useProducts = (limit = 100) => {
