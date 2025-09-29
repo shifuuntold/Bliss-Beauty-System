@@ -4,13 +4,13 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import { ShopProvider } from "@/contexts/ShopContext";
 import LandingPage from "./pages/LandingPage";
-import Catalog from "./pages/Catalog";
+import Shop from "./pages/Shop";
 import Category from "./pages/Category";
 import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
-import Order from "./pages/Order";
 import Cart from "./pages/Cart";
 import ForgotPassword from "./pages/ForgotPassword";
 import { AuthProvider } from "@/hooks/useAuth";
@@ -26,22 +26,25 @@ const App = () => (
         <Sonner />
         <AuthProvider>
           <AdminProvider>
-            <CartProvider>
-              <BrowserRouter>
-                <Routes>
-                  <Route path="/" element={<LandingPage />} />
-                  <Route path="/catalog" element={<Catalog />} />
-                  <Route path="/order" element={<Order />} />
-                  <Route path="/category/:category" element={<Category />} />
-                  <Route path="/auth" element={<Auth />} />
-                  <Route path="/admin" element={<Admin />} />
-                  <Route path="/cart" element={<Cart />} />
-                  <Route path="/forgot-password" element={<ForgotPassword />} />
-                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </BrowserRouter>
-            </CartProvider>
+            <ShopProvider>
+              <CartProvider>
+                <BrowserRouter>
+                  <Routes>
+                    <Route path="/" element={<LandingPage />} />
+                    <Route path="/shop" element={<Shop />} />
+                    <Route path="/catalog" element={<Shop />} />
+                    <Route path="/order" element={<Shop />} />
+                    <Route path="/category/:category" element={<Category />} />
+                    <Route path="/auth" element={<Auth />} />
+                    <Route path="/admin" element={<Admin />} />
+                    <Route path="/cart" element={<Cart />} />
+                    <Route path="/forgot-password" element={<ForgotPassword />} />
+                    {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
+                </BrowserRouter>
+              </CartProvider>
+            </ShopProvider>
           </AdminProvider>
         </AuthProvider>
       </TooltipProvider>

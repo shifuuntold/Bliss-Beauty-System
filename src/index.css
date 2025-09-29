@@ -17,19 +17,20 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    /* KIKO Milano inspired - muted elegance */
-    --primary: 12 15% 25%;
+    /* Premium Beauty Brand Colors */
+    --primary: 348 83% 47%;        /* Vibrant beauty pink */
     --primary-foreground: 0 0% 98%;
-    --primary-accent: 340 30% 75%;
+    --primary-accent: 348 100% 88%; /* Light pink accent */
+    --primary-muted: 348 45% 25%;   /* Deep pink for hover states */
 
-    --secondary: 30 20% 95%;
-    --secondary-foreground: 12 15% 25%;
+    --secondary: 20 14% 96%;        /* Warm off-white */
+    --secondary-foreground: 348 83% 47%;
 
-    --muted: 30 20% 97%;
-    --muted-foreground: 12 8% 45%;
+    --muted: 20 14% 98%;
+    --muted-foreground: 220 8% 46%;
 
-    --accent: 340 25% 92%;
-    --accent-foreground: 12 15% 25%;
+    --accent: 348 30% 92%;          /* Soft pink background */
+    --accent-foreground: 348 83% 47%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
@@ -50,11 +51,18 @@ All colors MUST be HSL.
     --sidebar-border: 30 20% 90%;
     --sidebar-ring: 12 15% 25%;
 
-    /* Extras - KIKO Milano inspired */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary-accent) / 0.1), hsl(var(--accent) / 0.3));
+    /* Premium Beauty Brand Extras */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary-accent) / 0.15), hsl(var(--accent) / 0.4));
     --gradient-soft: linear-gradient(180deg, hsl(var(--background)), hsl(var(--secondary)));
-    --shadow-soft: 0 4px 20px -4px hsl(var(--primary) / 0.1);
-    --shadow-card: 0 2px 12px -2px hsl(var(--primary) / 0.08);
+    --gradient-cta: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-muted)));
+    --shadow-soft: 0 4px 20px -4px hsl(var(--primary) / 0.12);
+    --shadow-card: 0 6px 25px -6px hsl(var(--primary) / 0.15);
+    --shadow-cta: 0 8px 30px -8px hsl(var(--primary) / 0.25);
+    
+    /* Badge colors */
+    --badge-new: 120 60% 45%;
+    --badge-sale: 15 80% 50%;
+    --badge-stock: 0 65% 51%;
   }
 
   .dark {

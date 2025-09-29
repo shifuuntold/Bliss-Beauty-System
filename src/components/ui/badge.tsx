@@ -15,6 +15,9 @@ const badgeVariants = cva(
         destructive:
           "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
         outline: "text-foreground",
+        new: "border-transparent bg-[hsl(var(--badge-new))] text-white shadow",
+        sale: "border-transparent bg-[hsl(var(--badge-sale))] text-white shadow",
+        stock: "border-transparent bg-[hsl(var(--badge-stock))] text-white shadow"
       },
     },
     defaultVariants: {
