@@ -45,11 +45,11 @@ const PremiumFooter = () => {
           <div className="space-y-4">
             <h4 className="font-semibold text-primary">Quick Links</h4>
             <div className="space-y-2">
+              <Link to="/shop" className="block text-sm text-muted-foreground hover:text-primary transition-colors">
+                Shop Now
+              </Link>
               <Link to="/catalog" className="block text-sm text-muted-foreground hover:text-primary transition-colors">
                 Browse Catalog
-              </Link>
-              <Link to="/order" className="block text-sm text-muted-foreground hover:text-primary transition-colors">
-                Place Order
               </Link>
               <Link to="/auth" className="block text-sm text-muted-foreground hover:text-primary transition-colors">
                 Sign In

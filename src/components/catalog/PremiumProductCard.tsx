@@ -89,20 +89,20 @@ const PremiumProductCard = ({ product, showAddToCart = false }: PremiumProductCa
     <Card className="group h-full overflow-hidden transition-all duration-300 hover:shadow-[--shadow-card] hover:-translate-y-1 rounded-xl border-0 shadow-[--shadow-soft] bg-background">
       {/* Image Container */}
       <div className="relative aspect-square overflow-hidden bg-secondary/30">
-        {/* Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1 z-10">
-          {isOutOfStock && (
-            <Badge variant="destructive" className="text-xs font-medium shadow-sm">
+        {/* Out of Stock Badge - Top Left Corner */}
+        {isOutOfStock && (
+          <div className="absolute top-2 left-2 z-10">
+            <Badge variant="destructive" className="text-xs font-medium shadow-md">
               Out of Stock
             </Badge>
-          )}
-        </div>
+          </div>
+        )}
 
-        {/* Favorite Button */}
+        {/* Favorite Button - Top Right Corner */}
         <Button
           variant="ghost"
           size="sm"
-          className="absolute top-3 right-3 z-10 h-8 w-8 p-0 bg-background/80 hover:bg-background transition-colors shadow-sm"
+          className="absolute top-2 right-2 z-10 h-8 w-8 p-0 bg-background/80 hover:bg-background transition-colors shadow-sm"
         >
           <Heart className="h-4 w-4" />
         </Button>

@@ -15,6 +15,7 @@ const PremiumHeader = () => {
   const { totalItems } = useCart();
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const location = useLocation();
 
   const handleSearch = (e: React.FormEvent) => {
@@ -67,20 +68,41 @@ const PremiumHeader = () => {
 
           {/* Right: User Actions */}
           <div className="flex items-center gap-2 flex-1 justify-end md:flex-initial">
-            {/* Mobile Search Icon */}
-            <Button
-              variant="ghost"
-              size="sm"
-              className="md:hidden p-2 hover:bg-accent"
-              onClick={() => {
-                const searchInput = document.createElement('input');
-                searchInput.placeholder = 'Search products...';
-                searchInput.className = 'w-full p-2 border rounded';
-                // Simple mobile search - could be enhanced with a modal
-              }}
-            >
-              <Search className="h-5 w-5" />
-            </Button>
+            {/* Mobile Search Icon/Expand */}
+            {!mobileSearchOpen ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="md:hidden p-2 hover:bg-accent"
+                onClick={() => setMobileSearchOpen(true)}
+              >
+                <Search className="h-5 w-5" />
+              </Button>
+            ) : (
+              <div className="md:hidden absolute top-16 left-0 right-0 bg-background border-b p-4 z-50">
+                <form onSubmit={handleSearch} className="flex gap-2">
+                  <Input
+                    type="text"
+                    placeholder="Search products..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="flex-1"
+                    autoFocus
+                  />
+                  <Button type="submit" size="sm">
+                    Search
+                  </Button>
+                  <Button 
+                    type="button" 
+                    variant="ghost" 
+                    size="sm"
+                    onClick={() => setMobileSearchOpen(false)}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </form>
+              </div>
+            )}
 
             {/* User Icon */}
             {!user ? (
@@ -142,7 +164,7 @@ const PremiumHeader = () => {
                     <h2 className="text-lg font-semibold">Categories</h2>
                   </div>
                   <div className="flex-1 overflow-y-auto p-4">
-                    <CategoryNavigation className="mobile-nav" />
+                    <CategoryNavigation isMobile onLinkClick={() => setMobileMenuOpen(false)} />
                   </div>
                 </div>
               </SheetContent>

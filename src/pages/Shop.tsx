@@ -107,8 +107,8 @@ const Shop = () => {
           </div>
         </section>
 
-        {/* Filters & Controls */}
-        <section className="border-b bg-secondary/30">
+        {/* Filters & Controls - Hidden on Mobile */}
+        <section className="hidden md:block border-b bg-secondary/30">
           <div className="container mx-auto px-4 sm:px-6 py-6">
             <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
               {/* Search & Category */}
@@ -144,34 +144,8 @@ const Shop = () => {
                 </Select>
               </div>
 
-              {/* Shop & Price Controls */}
+              {/* Sort Controls */}
               <div className="flex flex-wrap items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium">Shop:</span>
-                  <Select value={shop} onValueChange={setShop}>
-                    <SelectTrigger className="w-32">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="shop1">Tala</SelectItem>
-                      <SelectItem value="shop2">Machakos</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium">Price:</span>
-                  <Select value={priceType} onValueChange={setPriceType}>
-                    <SelectTrigger className="w-32">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="retail">Retail</SelectItem>
-                      <SelectItem value="wholesale">Wholesale</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
                 <Select value={sortBy} onValueChange={setSortBy}>
                   <SelectTrigger className="w-40">
                     <SelectValue placeholder="Sort by" />

@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 interface CategoryNavigationProps {
   className?: string;
+  isMobile?: boolean;
+  onLinkClick?: () => void;
 }
 
 const categories = {
@@ -74,9 +77,65 @@ const categories = {
   }
 };
 
-const CategoryNavigation = ({ className }: CategoryNavigationProps) => {
+const CategoryNavigation = ({ className, isMobile = false, onLinkClick }: CategoryNavigationProps) => {
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
+  const [openCategories, setOpenCategories] = useState<string[]>([]);
 
+  const toggleCategory = (category: string) => {
+    setOpenCategories(prev => 
+      prev.includes(category) 
+        ? prev.filter(c => c !== category)
+        : [...prev, category]
+    );
+  };
+
+  // Mobile view with collapsible categories
+  if (isMobile) {
+    return (
+      <div className="space-y-2">
+        {Object.keys(categories).map((category) => (
+          <Collapsible 
+            key={category}
+            open={openCategories.includes(category)}
+            onOpenChange={() => toggleCategory(category)}
+          >
+            <CollapsibleTrigger className="flex items-center justify-between w-full p-3 rounded-lg hover:bg-accent transition-colors">
+              <span className="font-medium text-sm uppercase tracking-wide">{category}</span>
+              {openCategories.includes(category) ? (
+                <ChevronDown className="h-4 w-4" />
+              ) : (
+                <ChevronRight className="h-4 w-4" />
+              )}
+            </CollapsibleTrigger>
+            <CollapsibleContent className="pl-4 pt-2 space-y-3">
+              {categories[category as keyof typeof categories].subcategories.map((subcategory) => (
+                <div key={subcategory.name} className="space-y-2">
+                  <h4 className="font-semibold text-xs uppercase tracking-wide text-muted-foreground">
+                    {subcategory.name}
+                  </h4>
+                  <ul className="space-y-1 pl-2">
+                    {subcategory.items.map((item) => (
+                      <li key={item}>
+                        <Link
+                          to={`/catalog?search=${encodeURIComponent(item)}`}
+                          onClick={onLinkClick}
+                          className="text-sm text-foreground hover:text-primary transition-colors block py-1"
+                        >
+                          {item}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </CollapsibleContent>
+          </Collapsible>
+        ))}
+      </div>
+    );
+  }
+
+  // Desktop view with hover dropdowns
   return (
     <div className={className}>
       <div style={{ backgroundColor: "#E0E0E0" }} className="border-b border-gray-300">
