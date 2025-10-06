@@ -96,7 +96,7 @@ Please confirm availability and delivery details. Thank you!`;
           )}
         </Button>
       </SheetTrigger>
-      <SheetContent className="w-full sm:max-w-lg flex flex-col">
+      <SheetContent className="w-full sm:max-w-lg md:max-w-2xl flex flex-col h-full">
         <SheetHeader>
           <SheetTitle>Shopping Cart ({totalItems} items)</SheetTitle>
         </SheetHeader>

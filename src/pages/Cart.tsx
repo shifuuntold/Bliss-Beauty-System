@@ -16,6 +16,8 @@ const Cart = () => {
   const { getPrice, formatKsh } = useShop();
   const [whatsappNumber, setWhatsappNumber] = useState<string | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<"mpesa" | "delivery" | null>(null);
+  const [mpesaPhone, setMpesaPhone] = useState("");
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
   useEffect(() => {
     const fetchWhatsAppNumber = async () => {
@@ -61,7 +63,6 @@ ${orderSummary}
 
 💰 Total: ${formatKsh(totalPrice)}
 💳 Payment Method: ${paymentMethodText}
-🚚 Delivery: Within Machakos (Free)
 
 Please confirm availability and delivery details. Thank you!`;
 
@@ -203,9 +204,23 @@ Please confirm availability and delivery details. Thank you!`;
                         </div>
                         <div className="text-left flex-1">
                           <p className="font-medium">M-Pesa</p>
-                          <p className="text-xs text-muted-foreground">Pay via M-Pesa</p>
+                          <p className="text-xs text-muted-foreground">Pay via M-Pesa STK Push</p>
                         </div>
                       </button>
+                      
+                      {paymentMethod === "mpesa" && (
+                        <div className="pl-4 pr-4 pb-2 space-y-2">
+                          <label className="text-sm font-medium">M-Pesa Phone Number</label>
+                          <Input
+                            type="tel"
+                            placeholder="07XX XXX XXX"
+                            value={mpesaPhone}
+                            onChange={(e) => setMpesaPhone(e.target.value)}
+                            className="w-full"
+                          />
+                        </div>
+                      )}
+                      
                       <button
                         onClick={() => setPaymentMethod("delivery")}
                         className={`w-full flex items-center gap-3 p-4 rounded-xl border-2 transition-all ${
@@ -225,14 +240,65 @@ Please confirm availability and delivery details. Thank you!`;
                     </div>
                   </div>
 
-                  <Button
-                    onClick={handleWhatsAppOrder}
-                    disabled={!whatsappNumber || !paymentMethod}
-                    className="w-full h-12 text-base rounded-full bg-gradient-to-r from-primary to-primary-muted hover:shadow-lg transition-all"
-                  >
-                    <MessageCircle className="w-5 h-5 mr-2" />
-                    Place Order via WhatsApp
-                  </Button>
+                  {paymentMethod === "mpesa" ? (
+                    <Button
+                      onClick={async () => {
+                        if (!mpesaPhone) {
+                          toast.error("Please enter your M-Pesa phone number");
+                          return;
+                        }
+                        
+                        setIsProcessingPayment(true);
+                        try {
+                          const { data, error } = await supabase.functions.invoke('mpesa-stk-push', {
+                            body: {
+                              phoneNumber: mpesaPhone,
+                              amount: totalPrice,
+                              accountReference: 'BlissBeauty',
+                              transactionDesc: 'Beauty Products Purchase'
+                            }
+                          });
+
+                          if (error) throw error;
+                          
+                          if (data.success) {
+                            toast.success("Payment request sent! Please check your phone to complete the payment.");
+                            setTimeout(() => {
+                              clearCart();
+                              window.location.href = '/';
+                            }, 3000);
+                          } else {
+                            toast.error(data.error || "Payment failed. Please try again.");
+                          }
+                        } catch (error: any) {
+                          console.error('Payment error:', error);
+                          toast.error("Payment failed. Please try again or use Cash on Delivery.");
+                        } finally {
+                          setIsProcessingPayment(false);
+                        }
+                      }}
+                      disabled={!mpesaPhone || isProcessingPayment}
+                      className="w-full h-12 text-base rounded-full bg-gradient-to-r from-green-600 to-green-700 hover:shadow-lg transition-all"
+                    >
+                      {isProcessingPayment ? (
+                        <>Processing...</>
+                      ) : (
+                        <>
+                          <CreditCard className="w-5 h-5 mr-2" />
+                          Pay with M-Pesa
+                        </>
+                      )}
+                    </Button>
+                  ) : (
+                    <Button
+                      onClick={handleWhatsAppOrder}
+                      disabled={!whatsappNumber || !paymentMethod}
+                      className="w-full h-12 text-base rounded-full bg-gradient-to-r from-primary to-primary-muted hover:shadow-lg transition-all"
+                    >
+                      <MessageCircle className="w-5 h-5 mr-2" />
+                      Place Order via WhatsApp
+                    </Button>
+                  )}
 
                   <p className="text-xs text-center text-muted-foreground">
                     Free delivery within Machakos. We'll contact you to confirm your order.

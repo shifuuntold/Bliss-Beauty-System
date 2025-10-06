@@ -91,8 +91,8 @@ const PremiumProductCard = ({ product, showAddToCart = false }: PremiumProductCa
       <div className="relative aspect-square overflow-hidden bg-secondary/30">
         {/* Out of Stock Badge - Top Left Corner */}
         {isOutOfStock && (
-          <div className="absolute top-2 left-2 z-10">
-            <Badge variant="destructive" className="text-xs font-medium shadow-md">
+          <div className="absolute top-3 left-3 z-20">
+            <Badge variant="destructive" className="text-xs font-semibold shadow-lg bg-destructive/95 backdrop-blur-sm px-3 py-1">
               Out of Stock
             </Badge>
           </div>
