@@ -27,9 +27,10 @@ serve(async (req) => {
     const consumerKey = Deno.env.get('MPESA_CONSUMER_KEY');
     const consumerSecret = Deno.env.get('MPESA_CONSUMER_SECRET');
     const passkey = Deno.env.get('MPESA_PASSKEY');
-    const shortcode = Deno.env.get('MPESA_SHORTCODE');
+    const businessShortCode = '247247'; // PayBill business number
+    const accountNumber = '7917137'; // Account number for the paybill
 
-    if (!consumerKey || !consumerSecret || !passkey || !shortcode) {
+    if (!consumerKey || !consumerSecret || !passkey) {
       console.error('Missing M-Pesa credentials');
       return new Response(
         JSON.stringify({ error: 'M-Pesa configuration incomplete' }),
@@ -67,7 +68,7 @@ serve(async (req) => {
 
     // Generate timestamp and password
     const timestamp = new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 14);
-    const password = btoa(`${shortcode}${passkey}${timestamp}`);
+    const password = btoa(`${businessShortCode}${passkey}${timestamp}`);
 
     // Format phone number (remove + and ensure it starts with 254)
     let formattedPhone = phoneNumber.replace(/\D/g, '');
@@ -87,16 +88,16 @@ serve(async (req) => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          BusinessShortCode: shortcode,
+          BusinessShortCode: businessShortCode,
           Password: password,
           Timestamp: timestamp,
           TransactionType: 'CustomerPayBillOnline',
           Amount: Math.round(amount),
           PartyA: formattedPhone,
-          PartyB: shortcode,
+          PartyB: businessShortCode,
           PhoneNumber: formattedPhone,
           CallBackURL: 'https://edjotqyekpscuogfzvlz.supabase.co/functions/v1/mpesa-callback',
-          AccountReference: accountReference || 'BlissBeauty',
+          AccountReference: accountNumber,
           TransactionDesc: transactionDesc || 'Payment for products',
         }),
       }
