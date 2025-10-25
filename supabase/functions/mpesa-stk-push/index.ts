@@ -49,9 +49,16 @@ serve(async (req) => {
     );
 
     if (!tokenResponse.ok) {
-      console.error('Failed to get OAuth token:', await tokenResponse.text());
+      const errorText = await tokenResponse.text();
+      console.error('Failed to get OAuth token. Status:', tokenResponse.status);
+      console.error('Response:', errorText);
+      console.error('Using consumer key:', consumerKey ? 'Present' : 'Missing');
       return new Response(
-        JSON.stringify({ error: 'Failed to authenticate with M-Pesa' }),
+        JSON.stringify({ 
+          error: 'Failed to authenticate with M-Pesa', 
+          details: `Status: ${tokenResponse.status}`,
+          hint: 'Please verify your M-Pesa credentials (Consumer Key and Secret) are correct'
+        }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
