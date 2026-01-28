@@ -112,12 +112,9 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      ensure_admin_role: {
-        Args: Record<PropertyKey, never>
-        Returns: undefined
-      }
+      ensure_admin_role: { Args: never; Returns: undefined }
       get_public_settings: {
-        Args: Record<PropertyKey, never>
+        Args: never
         Returns: {
           admin_email: string
           whatsapp_machakos: string
