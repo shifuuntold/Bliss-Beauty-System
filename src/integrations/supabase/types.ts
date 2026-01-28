@@ -50,10 +50,8 @@ export type Database = {
           is_deleted: boolean
           is_out_of_stock: boolean
           name: string
-          price_machakos_retail: number
-          price_machakos_wholesale: number
-          price_tala_retail: number
-          price_tala_wholesale: number
+          price_retail: number
+          price_wholesale: number
           subcategory: string | null
           updated_at: string
         }
@@ -65,10 +63,8 @@ export type Database = {
           is_deleted?: boolean
           is_out_of_stock?: boolean
           name: string
-          price_machakos_retail?: number
-          price_machakos_wholesale?: number
-          price_tala_retail?: number
-          price_tala_wholesale?: number
+          price_retail?: number
+          price_wholesale?: number
           subcategory?: string | null
           updated_at?: string
         }
@@ -80,10 +76,8 @@ export type Database = {
           is_deleted?: boolean
           is_out_of_stock?: boolean
           name?: string
-          price_machakos_retail?: number
-          price_machakos_wholesale?: number
-          price_tala_retail?: number
-          price_tala_wholesale?: number
+          price_retail?: number
+          price_wholesale?: number
           subcategory?: string | null
           updated_at?: string
         }

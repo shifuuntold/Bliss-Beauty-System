@@ -8,10 +8,8 @@ export interface Product {
   category: string;
   subcategory?: string;
   image_url: string | null;
-  price_tala_retail: number;
-  price_tala_wholesale: number;
-  price_machakos_retail: number;
-  price_machakos_wholesale: number;
+  price_retail: number;
+  price_wholesale: number;
   is_deleted: boolean;
   is_out_of_stock?: boolean;
   created_at: string;
@@ -23,10 +21,8 @@ export interface ProductFormData {
   category: string;
   subcategory?: string;
   image_url?: string;
-  price_tala_retail: number;
-  price_tala_wholesale: number;
-  price_machakos_retail: number;
-  price_machakos_wholesale: number;
+  price_retail: number;
+  price_wholesale: number;
   is_out_of_stock?: boolean;
 }
 

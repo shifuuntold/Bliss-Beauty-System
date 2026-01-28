@@ -15,7 +15,7 @@ import { useShop } from "@/contexts/ShopContext";
 
 const Shop = () => {
   const { products, loading } = useProducts();
-  const { shop, priceType, setShop, setPriceType } = useShop();
+  const { priceType, setPriceType } = useShop();
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
   const [activeCategory, setActiveCategory] = useState<string | 'all'>('all');
@@ -49,9 +49,9 @@ const Shop = () => {
     filtered = [...filtered].sort((a, b) => {
       switch (sortBy) {
         case 'price-low':
-          return a.price_tala_retail - b.price_tala_retail;
+          return a.price_retail - b.price_retail;
         case 'price-high':
-          return b.price_tala_retail - a.price_tala_retail;
+          return b.price_retail - a.price_retail;
         case 'category':
           return a.category.localeCompare(b.category);
         default:
