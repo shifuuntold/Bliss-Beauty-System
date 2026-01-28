@@ -29,9 +29,8 @@ const Order = () => {
     return matchCat && matchQuery;
   });
 
-  // Orders always use Tala prices (shop1)
   const getPrice = (product: any, priceType: PriceType) => {
-    return product[`price_tala_${priceType}`];
+    return product[`price_${priceType}`];
   };
 
   const ksh = new Intl.NumberFormat("en-KE", { style: "currency", currency: "KES" }).format;

@@ -21,7 +21,7 @@ const Navigation = () => {
   const { isAdmin } = useAdmin();
   const { products } = useProducts();
   const { items } = useCart();
-  const { shop, priceType, setShop, setPriceType } = useShop();
+  const { priceType, setPriceType } = useShop();
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -68,36 +68,24 @@ const Navigation = () => {
                 </div>
               </form>
 
-              {/* Shop Selection */}
-              <div className="flex items-center gap-3">
-                <Select value={shop} onValueChange={(v) => setShop(v as any)}>
-                  <SelectTrigger className="w-40 bg-white/10 border-white/20 text-white">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="shop1">Bliss Tala</SelectItem>
-                    <SelectItem value="shop2">Bliss Machakos</SelectItem>
-                  </SelectContent>
-                </Select>
-                
-                <div className="flex rounded-md border border-white/20 p-1 bg-white/10">
-                  <Button
-                    variant={priceType === "retail" ? "default" : "ghost"}
-                    size="sm"
-                    onClick={() => setPriceType("retail")}
-                    className="text-white hover:bg-white/20 data-[state=active]:bg-white data-[state=active]:text-black"
-                  >
-                    Retail
-                  </Button>
-                  <Button
-                    variant={priceType === "wholesale" ? "default" : "ghost"}
-                    size="sm"
-                    onClick={() => setPriceType("wholesale")}
-                    className="text-white hover:bg-white/20 data-[state=active]:bg-white data-[state=active]:text-black"
-                  >
-                    Wholesale
-                  </Button>
-                </div>
+              {/* Price Type Toggle */}
+              <div className="flex rounded-md border border-white/20 p-1 bg-white/10">
+                <Button
+                  variant={priceType === "retail" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setPriceType("retail")}
+                  className="text-white hover:bg-white/20 data-[state=active]:bg-white data-[state=active]:text-black"
+                >
+                  Retail
+                </Button>
+                <Button
+                  variant={priceType === "wholesale" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setPriceType("wholesale")}
+                  className="text-white hover:bg-white/20 data-[state=active]:bg-white data-[state=active]:text-black"
+                >
+                  Wholesale
+                </Button>
               </div>
             </div>
 

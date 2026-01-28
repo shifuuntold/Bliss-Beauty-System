@@ -116,10 +116,8 @@ const Admin = () => {
       category: String(form.get("category") || ""),
       subcategory: String(form.get("subcategory") || ""),
       image_url: String(form.get("image_url") || ""),
-      price_tala_retail: Number(form.get("price_tala_retail") || 0),
-      price_tala_wholesale: Number(form.get("price_tala_wholesale") || 0),
-      price_machakos_retail: Number(form.get("price_machakos_retail") || 0),
-      price_machakos_wholesale: Number(form.get("price_machakos_wholesale") || 0),
+      price_retail: Number(form.get("price_retail") || 0),
+      price_wholesale: Number(form.get("price_wholesale") || 0),
       is_out_of_stock: Boolean(form.get("is_out_of_stock")),
     };
 
@@ -349,22 +347,12 @@ const Admin = () => {
                   </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="price_tala_retail">Tala Retail (KES)</Label>
-                    <Input id="price_tala_retail" name="price_tala_retail" type="number" step="0.01" min="0" required />
+                    <Label htmlFor="price_retail">Retail Price (KES)</Label>
+                    <Input id="price_retail" name="price_retail" type="number" step="0.01" min="0" required />
                   </div>
                   <div>
-                    <Label htmlFor="price_tala_wholesale">Tala Wholesale (KES)</Label>
-                    <Input id="price_tala_wholesale" name="price_tala_wholesale" type="number" step="0.01" min="0" required />
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="price_machakos_retail">Machakos Retail (KES)</Label>
-                    <Input id="price_machakos_retail" name="price_machakos_retail" type="number" step="0.01" min="0" required />
-                  </div>
-                  <div>
-                    <Label htmlFor="price_machakos_wholesale">Machakos Wholesale (KES)</Label>
-                    <Input id="price_machakos_wholesale" name="price_machakos_wholesale" type="number" step="0.01" min="0" required />
+                    <Label htmlFor="price_wholesale">Wholesale Price (KES)</Label>
+                    <Input id="price_wholesale" name="price_wholesale" type="number" step="0.01" min="0" required />
                   </div>
                 </div>
                 <Button type="submit">Add Product</Button>
@@ -419,8 +407,7 @@ const Admin = () => {
                               {product.is_out_of_stock && <Badge variant="destructive">Out of Stock</Badge>}
                             </div>
                             <div className="text-sm text-muted-foreground mt-1">
-                              Tala: {kes.format(product.price_tala_retail)} / {kes.format(product.price_tala_wholesale)} | 
-                              Machakos: {kes.format(product.price_machakos_retail)} / {kes.format(product.price_machakos_wholesale)}
+                              Retail: {kes.format(product.price_retail)} | Wholesale: {kes.format(product.price_wholesale)}
                             </div>
                           </div>
                       </div>
@@ -474,8 +461,7 @@ const Admin = () => {
                               {product.is_out_of_stock && <Badge variant="destructive">Out of Stock</Badge>}
                             </div>
                             <div className="text-sm text-muted-foreground mt-1">
-                              Tala: {kes.format(product.price_tala_retail)} / {kes.format(product.price_tala_wholesale)} | 
-                              Machakos: {kes.format(product.price_machakos_retail)} / {kes.format(product.price_machakos_wholesale)}
+                              Retail: {kes.format(product.price_retail)} | Wholesale: {kes.format(product.price_wholesale)}
                             </div>
                           </div>
                       </div>
@@ -784,22 +770,12 @@ const Admin = () => {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="edit-price_tala_retail">Tala Retail (KES)</Label>
-                    <Input id="edit-price_tala_retail" name="price_tala_retail" type="number" step="0.01" min="0" defaultValue={editingProduct.price_tala_retail} required />
+                    <Label htmlFor="edit-price_retail">Retail Price (KES)</Label>
+                    <Input id="edit-price_retail" name="price_retail" type="number" step="0.01" min="0" defaultValue={editingProduct.price_retail} required />
                   </div>
                   <div>
-                    <Label htmlFor="edit-price_tala_wholesale">Tala Wholesale (KES)</Label>
-                    <Input id="edit-price_tala_wholesale" name="price_tala_wholesale" type="number" step="0.01" min="0" defaultValue={editingProduct.price_tala_wholesale} required />
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="edit-price_machakos_retail">Machakos Retail (KES)</Label>
-                    <Input id="edit-price_machakos_retail" name="price_machakos_retail" type="number" step="0.01" min="0" defaultValue={editingProduct.price_machakos_retail} required />
-                  </div>
-                  <div>
-                    <Label htmlFor="edit-price_machakos_wholesale">Machakos Wholesale (KES)</Label>
-                    <Input id="edit-price_machakos_wholesale" name="price_machakos_wholesale" type="number" step="0.01" min="0" defaultValue={editingProduct.price_machakos_wholesale} required />
+                    <Label htmlFor="edit-price_wholesale">Wholesale Price (KES)</Label>
+                    <Input id="edit-price_wholesale" name="price_wholesale" type="number" step="0.01" min="0" defaultValue={editingProduct.price_wholesale} required />
                   </div>
                 </div>
                 <Button type="submit">Update Product</Button>
