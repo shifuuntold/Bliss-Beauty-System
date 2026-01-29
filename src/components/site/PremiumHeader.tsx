@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { useAdmin } from "@/hooks/useAdmin";
 import { useCart } from "@/hooks/useCart";
+import { useFavorites } from "@/hooks/useFavorites";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import CategoryNavigation from "./CategoryNavigation";
 
@@ -13,6 +14,7 @@ const PremiumHeader = () => {
   const { user, signOut } = useAuth();
   const { isAdmin } = useAdmin();
   const { totalItems } = useCart();
+  const { totalFavorites } = useFavorites();
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
@@ -135,8 +137,15 @@ const PremiumHeader = () => {
             )}
 
             {/* Favorites Icon */}
-            <Button variant="ghost" size="sm" className="p-2 hover:bg-accent">
-              <Heart className="h-5 w-5" />
+            <Button asChild variant="ghost" size="sm" className="relative p-2 hover:bg-accent">
+              <Link to="/favorites">
+                <Heart className="h-5 w-5" />
+                {totalFavorites > 0 && (
+                  <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-destructive text-destructive-foreground text-xs flex items-center justify-center font-medium">
+                    {totalFavorites > 9 ? '9+' : totalFavorites}
+                  </span>
+                )}
+              </Link>
             </Button>
 
             {/* Cart Icon */}

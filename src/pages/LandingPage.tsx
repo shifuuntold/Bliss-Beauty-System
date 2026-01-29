@@ -12,8 +12,9 @@ const LandingPage = () => {
   const { products, loading } = useProducts();
   const { getPrice, formatKsh } = useShop();
   
+  // Only show products that have valid images
   const featuredProducts = useMemo(() => 
-    products.filter(p => p.image_url && p.image_url !== "/placeholder.svg").slice(0, 8), 
+    products.filter(p => p.image_url && p.image_url !== "/placeholder.svg" && p.image_url.trim() !== "").slice(0, 8), 
     [products]
   );
 

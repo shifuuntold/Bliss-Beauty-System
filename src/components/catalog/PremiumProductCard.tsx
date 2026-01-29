@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/hooks/useCart";
+import { useFavorites } from "@/hooks/useFavorites";
 import { useShop } from "@/contexts/ShopContext";
 import { Product } from "@/hooks/useProducts";
 
@@ -14,12 +15,14 @@ interface PremiumProductCardProps {
 
 const PremiumProductCard = ({ product, showAddToCart = false }: PremiumProductCardProps) => {
   const { addToCart } = useCart();
+  const { toggleFavorite, isFavorite } = useFavorites();
   const { getPrice, formatKsh } = useShop();
   const [imageLoaded, setImageLoaded] = useState(false);
   const [quantity, setQuantity] = useState(1);
 
   const price = getPrice(product);
   const isOutOfStock = product.is_out_of_stock;
+  const productIsFavorite = isFavorite(product.id);
 
   const handleAddToCart = () => {
     if (!isOutOfStock) {
@@ -102,9 +105,12 @@ const PremiumProductCard = ({ product, showAddToCart = false }: PremiumProductCa
         <Button
           variant="ghost"
           size="sm"
-          className="absolute top-2 right-2 z-10 h-8 w-8 p-0 bg-background/80 hover:bg-background transition-colors shadow-sm"
+          className={`absolute top-2 right-2 z-10 h-8 w-8 p-0 bg-background/80 hover:bg-background transition-colors shadow-sm ${
+            productIsFavorite ? 'text-destructive' : ''
+          }`}
+          onClick={() => toggleFavorite(product)}
         >
-          <Heart className="h-4 w-4" />
+          <Heart className={`h-4 w-4 ${productIsFavorite ? 'fill-current' : ''}`} />
         </Button>
 
         {/* Product Image */}

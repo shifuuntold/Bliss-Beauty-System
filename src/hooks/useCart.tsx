@@ -1,4 +1,4 @@
-import { useState, createContext, useContext, ReactNode, useEffect } from "react";
+import { useState, createContext, useContext, ReactNode, useEffect, useMemo } from "react";
 import { Product } from "./useProducts";
 
 export interface CartItem {
@@ -13,6 +13,8 @@ interface CartContextType {
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
   totalItems: number;
+  getItemPrice: (item: CartItem) => number;
+  cartTotal: number;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -70,6 +72,18 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
+  // Auto-apply wholesale price when 6+ of same product
+  const getItemPrice = (item: CartItem) => {
+    if (item.quantity >= 6) {
+      return item.product.price_wholesale;
+    }
+    return item.product.price_retail;
+  };
+
+  const cartTotal = useMemo(() => {
+    return items.reduce((sum, item) => sum + (getItemPrice(item) * item.quantity), 0);
+  }, [items]);
+
   return (
     <CartContext.Provider value={{
       items,
@@ -77,7 +91,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       removeFromCart,
       updateQuantity,
       clearCart,
-      totalItems
+      totalItems,
+      getItemPrice,
+      cartTotal
     }}>
       {children}
     </CartContext.Provider>

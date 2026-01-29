@@ -12,8 +12,8 @@ import { useShop } from "@/contexts/ShopContext";
 import { toast } from "sonner";
 
 const Cart = () => {
-  const { items, updateQuantity, removeFromCart, clearCart } = useCart();
-  const { getPrice, formatKsh } = useShop();
+  const { items, updateQuantity, removeFromCart, clearCart, getItemPrice, cartTotal } = useCart();
+  const { formatKsh } = useShop();
   const [whatsappNumber, setWhatsappNumber] = useState<string | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<"mpesa" | "delivery" | null>(null);
   const [mpesaPhone, setMpesaPhone] = useState("");
@@ -36,11 +36,6 @@ const Cart = () => {
     fetchWhatsAppNumber();
   }, []);
 
-  const totalPrice = items.reduce((sum, item) => {
-    const price = getPrice(item.product);
-    return sum + (price * item.quantity);
-  }, 0);
-
   const handleWhatsAppOrder = () => {
     if (!whatsappNumber || items.length === 0 || !paymentMethod) {
       if (!paymentMethod) {
@@ -50,8 +45,9 @@ const Cart = () => {
     }
 
     const orderSummary = items.map(item => {
-      const price = getPrice(item.product);
-      return `• ${item.quantity}x ${item.product.name} - ${formatKsh(price * item.quantity)}`;
+      const price = getItemPrice(item);
+      const isWholesale = item.quantity >= 6;
+      return `• ${item.quantity}x ${item.product.name} - ${formatKsh(price * item.quantity)}${isWholesale ? ' (Wholesale)' : ''}`;
     }).join('\n');
 
     const paymentMethodText = paymentMethod === "mpesa" ? "M-Pesa" : "Cash on Delivery";
@@ -61,7 +57,7 @@ const Cart = () => {
 📦 ORDER DETAILS:
 ${orderSummary}
 
-💰 Total: ${formatKsh(totalPrice)}
+💰 Total: ${formatKsh(cartTotal)}
 💳 Payment Method: ${paymentMethodText}
 
 Please confirm availability and delivery details. Thank you!`;
@@ -100,7 +96,8 @@ Please confirm availability and delivery details. Thank you!`;
                 {/* Cart Items */}
                 <div className="lg:col-span-2 space-y-4">
                   {items.map((item) => {
-                    const price = getPrice(item.product);
+                    const price = getItemPrice(item);
+                    const isWholesalePrice = item.quantity >= 6;
                     return (
                       <div key={item.product.id} className="flex gap-4 p-5 bg-white rounded-2xl shadow-sm border border-border/40 transition-all hover:shadow-md">
                         {item.product.image_url && item.product.image_url !== "/placeholder.svg" ? (
@@ -120,7 +117,19 @@ Please confirm availability and delivery details. Thank you!`;
                             <h3 className="font-medium text-primary text-lg">{item.product.name}</h3>
                             <p className="text-sm text-muted-foreground uppercase tracking-wide">{item.product.category}</p>
                           </div>
-                          <p className="text-xl font-semibold text-foreground">{formatKsh(price)}</p>
+                          <div className="flex items-center gap-2">
+                            <p className="text-xl font-semibold text-foreground">{formatKsh(price)}</p>
+                            {isWholesalePrice && (
+                              <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">
+                                Wholesale Price
+                              </span>
+                            )}
+                          </div>
+                          {!isWholesalePrice && item.quantity < 6 && (
+                            <p className="text-xs text-muted-foreground">
+                              Add {6 - item.quantity} more for wholesale price!
+                            </p>
+                          )}
                           <div className="flex items-center gap-3 mt-4">
                             <div className="flex items-center border border-border rounded-lg">
                               <Button
@@ -163,7 +172,6 @@ Please confirm availability and delivery details. Thank you!`;
                   })}
                 </div>
 
-                {/* Order Summary */}
                 <div className="bg-white p-6 rounded-2xl shadow-sm border border-border/40 h-fit space-y-6">
                   <h2 className="text-xl font-medium text-primary">Order Summary</h2>
                   
@@ -172,7 +180,7 @@ Please confirm availability and delivery details. Thank you!`;
                   <div className="space-y-3">
                     <div className="flex justify-between text-muted-foreground">
                       <span>Subtotal</span>
-                      <span>{formatKsh(totalPrice)}</span>
+                      <span>{formatKsh(cartTotal)}</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>Delivery</span>
@@ -181,7 +189,7 @@ Please confirm availability and delivery details. Thank you!`;
                     <Separator />
                     <div className="flex justify-between text-xl font-semibold text-foreground">
                       <span>Total</span>
-                      <span>{formatKsh(totalPrice)}</span>
+                      <span>{formatKsh(cartTotal)}</span>
                     </div>
                   </div>
 
@@ -253,7 +261,7 @@ Please confirm availability and delivery details. Thank you!`;
                           const { data, error } = await supabase.functions.invoke('mpesa-stk-push', {
                             body: {
                               phoneNumber: mpesaPhone,
-                              amount: totalPrice,
+                              amount: cartTotal,
                               accountReference: 'BlissBeauty',
                               transactionDesc: 'Beauty Products Purchase'
                             }
