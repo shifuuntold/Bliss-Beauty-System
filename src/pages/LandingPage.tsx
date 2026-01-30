@@ -1,22 +1,10 @@
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { useMemo } from "react";
-import { useProducts } from "@/hooks/useProducts";
-import { useShop } from "@/contexts/ShopContext";
 import PremiumHeader from "@/components/site/PremiumHeader";
 import PremiumFooter from "@/components/site/PremiumFooter";
-import PremiumProductCard from "@/components/catalog/PremiumProductCard";
 
 const LandingPage = () => {
-  const { products, loading } = useProducts();
-  const { getPrice, formatKsh } = useShop();
-  
-  // Only show products that have valid images
-  const featuredProducts = useMemo(() => 
-    products.filter(p => p.image_url && p.image_url !== "/placeholder.svg" && p.image_url.trim() !== "").slice(0, 8), 
-    [products]
-  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -68,31 +56,40 @@ const LandingPage = () => {
           </div>
         </section>
 
-        <section id="featured-products" className="py-16 bg-gradient-to-b from-background to-secondary/30">
+        {/* Categories Section */}
+        <section className="py-16 bg-gradient-to-b from-background to-secondary/30">
           <div className="container mx-auto space-y-12">
             <div className="text-center space-y-4">
-              <h2 className="text-4xl font-light text-primary">Featured Products</h2>
+              <h2 className="text-4xl font-light text-primary">Shop by Category</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Discover our curated selection of premium beauty products from trusted brands
+                Explore our wide range of beauty products organized by category
               </p>
             </div>
 
-            {loading ? (
-              <div className="text-center py-12">
-                <div className="inline-block w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-                <p className="mt-4 text-muted-foreground">Loading products...</p>
-              </div>
-            ) : (
-              <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {featuredProducts.map((product) => (
-                  <PremiumProductCard
-                    key={product.id}
-                    product={product}
-                    showAddToCart={false}
-                  />
-                ))}
-              </div>
-            )}
+            <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {[
+                { name: "Makeup", icon: "💄" },
+                { name: "Skincare", icon: "🧴" },
+                { name: "Hair", icon: "💇‍♀️" },
+                { name: "Fragrances", icon: "🌸" },
+                { name: "Nail Care", icon: "💅" },
+                { name: "Bath & Body", icon: "🛁" },
+                { name: "Accessories", icon: "✨" },
+                { name: "Men's Grooming", icon: "🧔" },
+                { name: "Offers", icon: "🏷️" },
+              ].map((category) => (
+                <Link
+                  key={category.name}
+                  to={`/category/${encodeURIComponent(category.name.toLowerCase())}`}
+                  className="group p-6 bg-background border border-border rounded-xl hover:shadow-[--shadow-card] hover:-translate-y-1 transition-all duration-300 text-center"
+                >
+                  <div className="text-4xl mb-3">{category.icon}</div>
+                  <h3 className="font-medium text-primary group-hover:text-primary-muted transition-colors">
+                    {category.name}
+                  </h3>
+                </Link>
+              ))}
+            </div>
 
             <div className="text-center pt-8">
               <Button asChild size="lg" className="bg-gradient-to-r from-primary to-primary-muted hover:shadow-[--shadow-cta] transition-all duration-300 hover:scale-[1.02] px-8 py-3 text-base font-medium">
