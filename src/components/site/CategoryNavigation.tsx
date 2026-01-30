@@ -110,14 +110,18 @@ const CategoryNavigation = ({ className, isMobile = false, onLinkClick }: Catego
             <CollapsibleContent className="pl-4 pt-2 space-y-3">
               {categories[category as keyof typeof categories].subcategories.map((subcategory) => (
                 <div key={subcategory.name} className="space-y-2">
-                  <h4 className="font-semibold text-xs uppercase tracking-wide text-muted-foreground">
+                  <Link
+                    to={`/category/${encodeURIComponent(category.toLowerCase())}/${encodeURIComponent(subcategory.name.toLowerCase().replace(/\s+/g, '-'))}`}
+                    onClick={onLinkClick}
+                    className="font-semibold text-xs uppercase tracking-wide text-muted-foreground hover:text-primary transition-colors block"
+                  >
                     {subcategory.name}
-                  </h4>
+                  </Link>
                   <ul className="space-y-1 pl-2">
                     {subcategory.items.map((item) => (
                       <li key={item}>
                         <Link
-                          to={`/catalog?search=${encodeURIComponent(item)}`}
+                          to={`/shop?search=${encodeURIComponent(item)}`}
                           onClick={onLinkClick}
                           className="text-sm text-foreground hover:text-primary transition-colors block py-1"
                         >
@@ -159,19 +163,22 @@ const CategoryNavigation = ({ className, isMobile = false, onLinkClick }: Catego
                   
                   {/* Dropdown Menu */}
                   {hoveredCategory === category && (
-                    <div className="absolute top-full left-0 bg-white border border-gray-200 shadow-lg z-50 min-w-[600px] p-6">
+                    <div className="absolute top-full left-0 bg-background border border-border shadow-lg z-50 min-w-[600px] p-6 rounded-lg">
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                         {categories[category as keyof typeof categories].subcategories.map((subcategory) => (
                           <div key={subcategory.name}>
-                            <h4 className="font-semibold text-gray-900 mb-3 uppercase text-sm tracking-wide">
+                            <Link
+                              to={`/category/${encodeURIComponent(category.toLowerCase())}/${encodeURIComponent(subcategory.name.toLowerCase().replace(/\s+/g, '-'))}`}
+                              className="font-semibold text-foreground mb-3 uppercase text-sm tracking-wide hover:text-primary transition-colors block"
+                            >
                               {subcategory.name}
-                            </h4>
+                            </Link>
                             <ul className="space-y-2">
                               {subcategory.items.map((item) => (
                                 <li key={item}>
                                   <Link
-                                    to={`/catalog?search=${encodeURIComponent(item)}`}
-                                    className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
+                                    to={`/shop?search=${encodeURIComponent(item)}`}
+                                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                                   >
                                     {item}
                                   </Link>

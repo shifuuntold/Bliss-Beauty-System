@@ -36,12 +36,13 @@ const Shop = () => {
       filtered = filtered.filter(p => p.category === activeCategory);
     }
 
-    // Search filter
+    // Search filter - include subcategory in search
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase();
       filtered = filtered.filter(p => 
         p.name.toLowerCase().includes(query) ||
-        p.category.toLowerCase().includes(query)
+        p.category.toLowerCase().includes(query) ||
+        (p.subcategory && p.subcategory.toLowerCase().includes(query))
       );
     }
 

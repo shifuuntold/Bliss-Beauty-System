@@ -8,6 +8,7 @@ import { ShopProvider } from "@/contexts/ShopContext";
 import LandingPage from "./pages/LandingPage";
 import Shop from "./pages/Shop";
 import Category from "./pages/Category";
+import Subcategory from "./pages/Subcategory";
 import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
@@ -38,6 +39,7 @@ const App = () => (
                       <Route path="/catalog" element={<Shop />} />
                       <Route path="/order" element={<Shop />} />
                       <Route path="/category/:category" element={<Category />} />
+                      <Route path="/category/:category/:subcategory" element={<Subcategory />} />
                       <Route path="/auth" element={<Auth />} />
                       <Route path="/admin" element={<Admin />} />
                       <Route path="/cart" element={<Cart />} />
