@@ -149,21 +149,24 @@ const CategoryNavigation = ({ className, isMobile = false, onLinkClick }: Catego
               {Object.keys(categories).map((category) => (
                 <div
                   key={category}
-                  className="relative"
+                  className="relative group"
                   onMouseEnter={() => setHoveredCategory(category)}
                   onMouseLeave={() => setHoveredCategory(null)}
                 >
                   <Link
                     to={`/category/${encodeURIComponent(category.toLowerCase())}`}
-                    className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600 flex items-center gap-1"
+                    className="text-sm font-medium uppercase tracking-wide transition-colors hover:text-gray-900 whitespace-nowrap text-gray-600 flex items-center gap-1 py-3"
                   >
                     {category}
-                    <ChevronDown className="w-3 h-3" />
+                    <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${hoveredCategory === category ? 'rotate-180' : ''}`} />
                   </Link>
                   
                   {/* Dropdown Menu */}
                   {hoveredCategory === category && (
-                    <div className="absolute top-full left-0 bg-background border border-border shadow-lg z-50 min-w-[600px] p-6 rounded-lg">
+                    <>
+                      {/* Invisible bridge to prevent dropdown from closing */}
+                      <div className="absolute top-full left-0 h-2 w-full" />
+                      <div className="absolute top-[calc(100%+8px)] left-0 bg-white dark:bg-gray-900 border border-border shadow-xl z-[100] min-w-[600px] p-6 rounded-lg">
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                         {categories[category as keyof typeof categories].subcategories.map((subcategory) => (
                           <div key={subcategory.name}>
@@ -188,7 +191,8 @@ const CategoryNavigation = ({ className, isMobile = false, onLinkClick }: Catego
                           </div>
                         ))}
                       </div>
-                    </div>
+                      </div>
+                    </>
                   )}
                 </div>
               ))}
