@@ -38,31 +38,56 @@ serve(async (req) => {
       );
     }
 
-    // Get OAuth token
+    // Get OAuth token - Try sandbox first, then production
     const auth = btoa(`${consumerKey}:${consumerSecret}`);
-    const tokenResponse = await fetch(
-      'https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials',
+    
+    // Determine API endpoint - try sandbox first for testing
+    // For production, change to: 'https://api.safaricom.co.ke'
+    const sandboxUrl = 'https://sandbox.safaricom.co.ke';
+    const productionUrl = 'https://api.safaricom.co.ke';
+    
+    // Try sandbox first
+    let apiBaseUrl = sandboxUrl;
+    let tokenResponse = await fetch(
+      `${apiBaseUrl}/oauth/v1/generate?grant_type=client_credentials`,
       {
+        method: 'GET',
         headers: {
           'Authorization': `Basic ${auth}`,
         },
       }
     );
 
+    // If sandbox fails, try production
+    if (!tokenResponse.ok) {
+      console.log('Sandbox auth failed, trying production...');
+      apiBaseUrl = productionUrl;
+      tokenResponse = await fetch(
+        `${apiBaseUrl}/oauth/v1/generate?grant_type=client_credentials`,
+        {
+          method: 'GET',
+          headers: {
+            'Authorization': `Basic ${auth}`,
+          },
+        }
+      );
+    }
+
     if (!tokenResponse.ok) {
       const errorText = await tokenResponse.text();
-      console.error('Failed to get OAuth token. Status:', tokenResponse.status);
+      console.error('Failed to get OAuth token from both endpoints. Status:', tokenResponse.status);
       console.error('Response:', errorText);
-      console.error('Using consumer key:', consumerKey ? 'Present' : 'Missing');
       return new Response(
         JSON.stringify({ 
           error: 'Failed to authenticate with M-Pesa', 
           details: `Status: ${tokenResponse.status}`,
-          hint: 'Please verify your M-Pesa credentials (Consumer Key and Secret) are correct'
+          hint: 'Please verify your M-Pesa credentials are correct. Get credentials from https://developer.safaricom.co.ke'
         }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
+    
+    console.log('Successfully authenticated with M-Pesa API at:', apiBaseUrl);
 
     const { access_token } = await tokenResponse.json();
 
@@ -78,9 +103,11 @@ serve(async (req) => {
       formattedPhone = '254' + formattedPhone;
     }
 
-    // Initiate STK Push
+    // Initiate STK Push - use production API
+    console.log('Initiating STK Push for phone:', formattedPhone, 'amount:', amount);
+    
     const stkPushResponse = await fetch(
-      'https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest',
+      `${apiBaseUrl}/mpesa/stkpush/v1/processrequest`,
       {
         method: 'POST',
         headers: {

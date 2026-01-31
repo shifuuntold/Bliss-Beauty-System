@@ -1,103 +1,180 @@
 import { Helmet } from "react-helmet-async";
 import { useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
-import CategoryNavigation from "@/components/site/CategoryNavigation";
-import ProductQuantitySelector from "@/components/catalog/ProductQuantitySelector";
-import WhatsAppButton from "@/components/catalog/WhatsAppButton";
+import { useParams, Link } from "react-router-dom";
+import PremiumHeader from "@/components/site/PremiumHeader";
+import PremiumFooter from "@/components/site/PremiumFooter";
+import PremiumProductCard from "@/components/catalog/PremiumProductCard";
 import { Button } from "@/components/ui/button";
 import { useProducts } from "@/hooks/useProducts";
-import { useShop } from "@/contexts/ShopContext";
+import { ChevronRight } from "lucide-react";
+
+// Category to subcategories mapping
+const categorySubcategories: Record<string, { name: string; items: string[] }[]> = {
+  makeup: [
+    { name: "Face", items: ["Foundation", "Concealer", "Powder", "Blush", "Highlighter"] },
+    { name: "Eyes", items: ["Eyeshadow", "Eyeliner", "Mascara", "Lashes", "Brows"] },
+    { name: "Lips", items: ["Lipstick", "Lip Gloss", "Lip Liner", "Lip Balm"] },
+    { name: "Tools", items: ["Brushes", "Sponges", "Applicators"] }
+  ],
+  skincare: [
+    { name: "Cleansers", items: ["Face Wash", "Makeup Removers", "Toners"] },
+    { name: "Moisturizers", items: ["Day Cream", "Night Cream", "Lotions"] },
+    { name: "Treatments", items: ["Serums", "Oils", "Masks", "Exfoliators"] },
+    { name: "Sun Care", items: ["Sunscreen", "After Sun Care"] }
+  ],
+  hair: [
+    { name: "Extensions", items: ["Wigs", "Weaves"] },
+    { name: "Braids", items: ["Avvis", "Jibambe", "Abuja", "Pamoja", "Makeba"] },
+    { name: "Hairpieces", items: ["Ponytails", "Clip-ins", "Toppers"] },
+    { name: "Hair Accessories", items: ["Clips", "Bands", "Bonnets"] }
+  ],
+  fragrances: [
+    { name: "Perfumes", items: ["Women's Perfume", "Men's Cologne", "Unisex Scents"] },
+    { name: "Body Scents", items: ["Body Mists & Sprays"] }
+  ],
+  "nail care": [
+    { name: "Polish", items: ["Gel", "Matte", "Glossy", "Glitter"] },
+    { name: "Extensions", items: ["Acrylics", "Press-ons", "Tips"] },
+    { name: "Tools", items: ["Files", "Buffers", "UV Lamps", "Kits"] },
+    { name: "Treatments", items: ["Cuticle Oil", "Strengtheners", "Removers"] }
+  ],
+  "bath & body": [
+    { name: "Cleansers", items: ["Body Wash & Soaps"] },
+    { name: "Moisturizers", items: ["Lotions & Creams"] },
+    { name: "Treatments", items: ["Scrubs & Exfoliators"] },
+    { name: "Fragrances", items: ["Deodorants & Body Sprays"] }
+  ],
+  accessories: [
+    { name: "Beauty Tools", items: ["Mirrors", "Tweezers", "Eyelash Curlers"] },
+    { name: "Hair Accessories", items: ["Hair Clips", "Hair Bands", "Scarves"] },
+    { name: "Storage", items: ["Cosmetic Bags & Organizers"] }
+  ],
+  "men's grooming": [
+    { name: "Beard Care", items: ["Oils", "Balms", "Kits"] },
+    { name: "Shaving", items: ["Razors", "Creams", "Aftershave"] },
+    { name: "Hair Styling", items: ["Gels", "Sprays", "Hair food"] }
+  ],
+  offers: [
+    { name: "Deals", items: ["Special Deals", "Clearance", "Newly Stocked"] }
+  ]
+};
 
 const Category = () => {
   const { category } = useParams<{ category: string }>();
   const { products, loading } = useProducts();
-  const { getPrice, formatKsh } = useShop();
-  const [query, setQuery] = useState("");
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null);
+
+  const decodedCategory = category ? decodeURIComponent(category).toLowerCase() : "";
+  const subcategories = categorySubcategories[decodedCategory] || [];
 
   const categoryProducts = useMemo(() => {
-    return products.filter(p => 
-      p.category.toLowerCase() === category?.toLowerCase() &&
-      (!query || p.name.toLowerCase().includes(query.toLowerCase()))
+    let filtered = products.filter(p => 
+      p.category.toLowerCase() === decodedCategory
     );
-  }, [products, category, query]);
+    
+    if (selectedSubcategory) {
+      filtered = filtered.filter(p => 
+        p.subcategory?.toLowerCase() === selectedSubcategory.toLowerCase()
+      );
+    }
+    
+    return filtered;
+  }, [products, decodedCategory, selectedSubcategory]);
 
-  const capitalizedCategory = category?.charAt(0).toUpperCase() + category?.slice(1);
+  const capitalizedCategory = decodedCategory
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 
   return (
     <>
       <Helmet>
         <title>{capitalizedCategory} - Bliss Beauty & Cosmetics</title>
-        <meta name="description" content={`Browse ${category} products at Bliss Beauty & Cosmetics. Quality beauty products with retail & wholesale prices.`} />
+        <meta name="description" content={`Browse ${capitalizedCategory} products at Bliss Beauty & Cosmetics. Quality beauty products with retail & wholesale prices.`} />
         <link rel="canonical" href={`/category/${category}`} />
       </Helmet>
 
-      <CategoryNavigation />
+      <PremiumHeader />
       
-      <main>
-        <section className="pt-16 pb-12 bg-gradient-to-b from-accent/20 to-background">
+      <main className="min-h-screen bg-background">
+        {/* Hero Section */}
+        <section className="pt-8 pb-6 bg-gradient-to-b from-accent/20 to-background">
           <div className="container mx-auto px-4 sm:px-6">
-            <div className="text-center space-y-4">
-              <h1 className="text-4xl sm:text-5xl font-light text-primary capitalize">{category} Products</h1>
-              <p className="text-lg text-muted-foreground">Browse our {category} collection</p>
-              <Button variant="outline" asChild className="mt-4">
-                <a href="/catalog">View All Products</a>
-              </Button>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
+              <Link to="/" className="hover:text-primary transition-colors">Home</Link>
+              <ChevronRight className="w-4 h-4" />
+              <span className="text-foreground font-medium">{capitalizedCategory}</span>
             </div>
+            <h1 className="text-3xl sm:text-4xl font-light text-primary capitalize">{capitalizedCategory}</h1>
+            <p className="text-muted-foreground mt-2">Browse our {capitalizedCategory.toLowerCase()} collection</p>
           </div>
         </section>
-        
-        <section className="py-10 md:py-14">
-          <div className="container mx-auto space-y-6 px-4 sm:px-6">
-            {loading ? (
-              <div className="text-center py-10">Loading products...</div>
-            ) : (
-              <div className="space-y-3 sm:space-y-4">
-                {categoryProducts.map((product) => (
-                  <div key={product.id} className="group overflow-hidden transition-transform will-change-transform hover:-translate-y-0.5 rounded-lg border bg-card">
-                    <div className="flex gap-3 sm:gap-4 p-3 sm:p-4">
-                      {product.category.toLowerCase() !== 'braids' && (
-                        <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 overflow-hidden rounded-lg">
-                          <img
-                            src={product.image_url || "/placeholder.svg"}
-                            alt={`${product.name} product image`}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                            loading="lazy"
-                            onLoad={(e) => e.currentTarget.classList.add('loaded')}
-                          />
-                        </div>
-                      )}
-                      <div className="flex-1 space-y-2 sm:space-y-3 min-w-0">
-                        <div>
-                          <h3 className="text-sm sm:text-base font-semibold truncate">{product.name}</h3>
-                          <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{product.category}</p>
-                          <p className="mt-1 sm:mt-2 text-base sm:text-lg font-semibold">{formatKsh(getPrice(product))}</p>
-                        </div>
-                        <ProductQuantitySelector product={product} />
-                      </div>
-                    </div>
-                  </div>
+
+        {/* Subcategories Section */}
+        {subcategories.length > 0 && (
+          <section className="py-6 border-b border-border/50">
+            <div className="container mx-auto px-4 sm:px-6">
+              <h2 className="text-lg font-medium mb-4">Shop by Subcategory</h2>
+              <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                <button
+                  onClick={() => setSelectedSubcategory(null)}
+                  className={`p-4 rounded-xl border-2 transition-all text-center ${
+                    !selectedSubcategory 
+                      ? "border-primary bg-primary/5 text-primary" 
+                      : "border-border hover:border-primary/50"
+                  }`}
+                >
+                  <span className="font-medium">All {capitalizedCategory}</span>
+                </button>
+                {subcategories.map((sub) => (
+                  <Link
+                    key={sub.name}
+                    to={`/category/${encodeURIComponent(decodedCategory)}/${encodeURIComponent(sub.name.toLowerCase().replace(/\s+/g, '-'))}`}
+                    className="p-4 rounded-xl border-2 border-border hover:border-primary/50 transition-all text-center group"
+                  >
+                    <span className="font-medium group-hover:text-primary transition-colors">{sub.name}</span>
+                    <p className="text-xs text-muted-foreground mt-1">{sub.items.length} types</p>
+                  </Link>
                 ))}
               </div>
-            )}
-
-            {!loading && categoryProducts.length === 0 && (
-              <div className="text-center py-10">
-                <p className="text-muted-foreground">No products found in this category.</p>
-              </div>
-            )}
-
-            <div className="text-center space-y-4 pt-6 sm:pt-8">
-              <div className="bg-accent/30 border border-primary/10 rounded-xl p-6 sm:p-8 shadow-[--shadow-soft]">
-                <h3 className="text-xl font-medium text-primary mb-3">🚚 Free Delivery Available!</h3>
-                <p className="text-base sm:text-lg text-muted-foreground mb-6 leading-relaxed">
-                  Free delivery done within Machakos.
-                </p>
-                <WhatsAppButton className="px-10 py-3 w-full sm:w-auto text-base" />
-              </div>
             </div>
+          </section>
+        )}
+        
+        {/* Products Section */}
+        <section className="py-8">
+          <div className="container mx-auto px-4 sm:px-6">
+            {loading ? (
+              <div className="text-center py-16">
+                <div className="inline-block w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
+                <p className="mt-4 text-muted-foreground">Loading products...</p>
+              </div>
+            ) : categoryProducts.length > 0 ? (
+              <>
+                <p className="text-sm text-muted-foreground mb-6">{categoryProducts.length} products found</p>
+                <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                  {categoryProducts.map((product) => (
+                    <PremiumProductCard
+                      key={product.id}
+                      product={product}
+                      showAddToCart={true}
+                    />
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="text-center py-16">
+                <p className="text-lg text-muted-foreground mb-4">No products found in this category yet.</p>
+                <Button asChild>
+                  <Link to="/shop">Browse All Products</Link>
+                </Button>
+              </div>
+            )}
           </div>
         </section>
       </main>
+      
+      <PremiumFooter />
     </>
   );
 };
