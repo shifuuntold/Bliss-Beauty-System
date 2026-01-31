@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import PremiumHeader from "@/components/site/PremiumHeader";
 import PremiumFooter from "@/components/site/PremiumFooter";
+import heroLanding from "@/assets/hero-landing.jpg";
 
 const LandingPage = () => {
 
@@ -28,29 +29,35 @@ const LandingPage = () => {
       <PremiumHeader />
       
       <main>
-        {/* Hero Section */}
-        <section className="pt-20 pb-16 bg-gradient-to-b from-accent/20 to-background">
-          <div className="container mx-auto px-4 sm:px-6">
-            <div className="text-center space-y-8 max-w-4xl mx-auto">
-              <div className="space-y-4">
-                <h1 className="text-5xl sm:text-6xl md:text-7xl font-light text-primary leading-tight">
+        {/* Hero Section with Banner Image */}
+        <section className="relative overflow-hidden">
+          <div className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh]">
+            <img
+              src={heroLanding}
+              alt="Premium beauty products - lipstick, perfume, skincare"
+              className="w-full h-full object-cover"
+              loading="eager"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 container mx-auto pb-8 sm:pb-12 lg:pb-16 px-4 sm:px-6">
+              <div className="max-w-3xl">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-primary leading-tight mb-4">
                   Premium Beauty
                   <br />
                   <span className="text-primary-muted">Collection</span>
                 </h1>
-                <p className="text-xl sm:text-2xl text-muted-foreground font-light leading-relaxed max-w-2xl mx-auto">
+                <p className="text-lg sm:text-xl text-muted-foreground font-light leading-relaxed max-w-2xl mb-6">
                   Discover authentic beauty products crafted for the modern woman. 
                   From makeup to hair care, find everything you need to enhance your natural beauty.
                 </p>
-              </div>
-              
-              <div className="flex flex-col sm:flex-row gap-6 justify-center pt-4">
-                <Button asChild size="lg" className="bg-gradient-to-r from-primary to-primary-muted hover:shadow-[--shadow-cta] transition-all duration-300 hover:scale-[1.02] px-8 py-3 text-base font-medium">
-                  <Link to="/shop">Start Shopping</Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 px-8 py-3 text-base font-medium">
-                  <Link to="/catalog">Browse Catalog</Link>
-                </Button>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Button asChild size="lg" className="bg-gradient-to-r from-primary to-primary-muted hover:shadow-[--shadow-cta] transition-all duration-300 hover:scale-[1.02] px-8 py-3 text-base font-medium">
+                    <Link to="/shop">Start Shopping</Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 px-8 py-3 text-base font-medium bg-background/80 backdrop-blur-sm">
+                    <Link to="/catalog">Browse Catalog</Link>
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
